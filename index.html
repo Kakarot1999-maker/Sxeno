@@ -171,6 +171,14 @@
             position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
         }
         .message-bubble.my-msg { background: var(--bg-my-msg); margin-right: auto; }
+        .center-chip { align-self: center; background: rgba(0,0,0,.28); color: var(--text-muted); font-size: 11.5px; padding: 4px 12px; border-radius: 10px; margin: 4px auto; text-align: center; max-width: 90%; }
+        .msg-row-group { display: flex; align-items: flex-end; gap: 6px; max-width: 82%; align-self: flex-start; }
+        .msg-row-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; overflow: hidden; cursor: pointer; margin-bottom: 2px; background: var(--bg-input); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--text-muted); }
+        .msg-row-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .msg-row-group .message-bubble { max-width: none; flex: 1 1 auto; min-width: 0; }
+        #pinBar { display:none; align-items:center; gap:10px; padding:6px 12px; background:var(--bg-panel); border-bottom:1px solid var(--border-color); flex-shrink:0; cursor:pointer; }
+        #pinBar .pb-body { flex:1; min-width:0; border-right:3px solid var(--accent); padding-right:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; color:var(--text-main); }
+        #pinBar button { background:none; border:none; color:var(--text-muted); font-size:17px; cursor:pointer; padding:4px 6px; }
         .room-input-box {
             padding: 10px 15px; background: var(--bg-panel); display: flex; gap: 8px; align-items: center; flex-shrink: 0; border-top: 1px solid var(--border-color);
         }
@@ -229,6 +237,7 @@
         .reply-quote b { display:block; color:var(--accent); font-size:11.5px; }
         .reply-quote span { display:block; opacity:.8; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px; }
         .message-bubble.flash { animation: flashMsg 1.3s ease; }
+        .msg-row-group.flash .message-bubble { animation: flashMsg 1.3s ease; }
         @keyframes flashMsg { 0%, 60% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 1px 1px rgba(0,0,0,0.1); } }
         #replyBar { display:none; align-items:center; gap:10px; padding:6px 12px; background:var(--bg-panel); border-top:1px solid var(--border-color); flex-shrink:0; }
         #replyBar .rb-body { flex:1; min-width:0; border-right:3px solid var(--accent); padding-right:8px; }
@@ -610,7 +619,7 @@
     <!-- نافذة عرض الصورة بكبر الشاشة (الصور القديمة والبروفايل) -->
     <div id="imageModal" class="modal-overlay" onclick="closeModal('imageModal')">
         <div style="text-align:center; max-width:90%; max-height:90%; position:relative;">
-            <button onclick="event.stopPropagation(); downloadFullScreenImage()" style="position:absolute; top:-38px; left:0; background:none; border:none; color:white; font-size:20px; cursor:pointer;" title="تحميل">⬇️</button>
+            <button id="imgModalDownloadBtn" onclick="event.stopPropagation(); downloadFullScreenImage()" style="position:absolute; top:-38px; left:0; background:none; border:none; color:white; font-size:20px; cursor:pointer;" title="تحميل">⬇️</button>
             <img id="fullScreenImage" src="" style="max-width:100%; max-height:80vh; border-radius:10px; object-fit:contain;">
         </div>
     </div>
@@ -707,6 +716,8 @@
         <div class="modal-content" style="max-width:280px;">
             <h3 style="color:var(--accent); margin-top:0; font-size:15px;">خيارات الرسالة</h3>
             <button onclick="replyFromOptions()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">↩️ رد</button>
+            <button id="btnPinMsg" onclick="togglePinFromOptions()" style="display:none; width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📌 تثبيت</button>
+            <button id="btnReadBy" onclick="showReadBy()" style="display:none; width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">👁️ مين شاف الرسالة</button>
             <button onclick="openForwardPicker()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">↪️ إعادة توجيه</button>
             <button onclick="deleteMsgForMe()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🗑️ حذف لدي</button>
             <button id="btnDeleteMsgAll" onclick="deleteMsgForAll()" style="display:none; width:100%; background:var(--danger); border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">❌ حذف لدى الجميع</button>
@@ -825,6 +836,11 @@
                 </div>
                 <div class="gi-count" id="giMemCount"></div>
                 <div id="giMembersList"></div>
+                <div style="margin:14px; padding-top:10px; border-top:1px solid var(--border-color);">
+                    <label style="display:block; font-size:13px; color:var(--text-muted); font-weight:bold; margin-bottom:6px;">الأعضاء اللي غادروا</label>
+                    <div id="giLeftLog" style="font-size:12.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:4px; max-height:140px; overflow-y:auto;"></div>
+                </div>
+                <button class="big-btn" style="background:var(--danger); color:#fff; margin:6px 14px 16px;" onclick="leaveGroupAction()">🚪 مغادرة الجروب</button>
             </div>
             <div id="giPane_media" style="display:none;">
                 <div class="gi-grid" id="giMediaGrid"></div>
@@ -851,6 +867,17 @@
             </div>
         </div>
     </div>
+    <!-- نافذة مين شاف الرسالة -->
+    <div id="readByModal" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="color: var(--accent); margin: 0;">👁️ شاف الرسالة</h3>
+                <button onclick="closeModal('readByModal')" style="background:none; border:none; color:var(--danger); font-size:18px; cursor:pointer;">✕</button>
+            </div>
+            <div id="readByListContainer" style="display:flex; flex-direction:column; gap:6px; max-height:300px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
     <!-- نافذة طلبات المراسلة -->
     <div id="requestsModal" class="modal-overlay">
         <div class="modal-content">
@@ -989,7 +1016,6 @@
             <button class="nav-btn active" data-tab="chats" onclick="showTab('chats')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/></svg></span>Chats</button>
             <button class="nav-btn" data-tab="stories" onclick="showTab('stories')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 2.6"/><circle cx="12" cy="12" r="3.2"/></svg></span>الاستوريات</button>
             <button class="nav-btn" data-tab="friends" onclick="showTab('friends')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.7-5.3 6-5.3s6 1.9 6 5.3"/><circle cx="17.2" cy="9" r="2.4"/><path d="M17 14.3c2.4 0 4 1.3 4 3.9"/></svg></span>الأصدقاء</button>
-            <button class="nav-btn" onclick="openModal('requestsModal')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3.5"/><path d="M3.8 8l8.2 6 8.2-6"/></svg></span>الطلبات</button>
             <button class="nav-btn" data-tab="profile" onclick="showTab('profile')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4 3.6-6.2 8-6.2s8 2.2 8 6.2"/></svg></span>البروفايل</button>
         </div>
 
@@ -1013,6 +1039,10 @@
                 <button class="btn-icon" id="btnRoomBg" onclick="openModal('chatBgModal')" style="font-size:18px;" title="خلفية الشات">🎨</button>
                 <button class="btn-icon" id="btnGroupMenu" onclick="openGroupInfo()" style="font-size:20px; display:none;" title="معلومات الجروب">⋮</button>
             </div>
+        </div>
+        <div id="pinBar" onclick="jumpToPinnedMsg()">
+            <div class="pb-body">📌 <span id="pinBarText"></span></div>
+            <button id="pinBarUnpinBtn" onclick="event.stopPropagation(); unpinMessage();" title="إلغاء التثبيت">✕</button>
         </div>
         <div id="chatSearchBar" style="display:none; padding:8px 15px; background:var(--bg-panel);">
             <input type="text" id="chatSearchInput" placeholder="ابحث في المحادثة..." oninput="filterChat(this.value)" style="width:100%; margin:0;">
@@ -1117,7 +1147,7 @@
 
     // ================= ثوابت =================
     const OWNER_ID = "Kakarot_San1999";
-    const LONG_PRESS_MS = 3000;
+    const LONG_PRESS_MS = 2000;
     // Cloudinary (حساب مجاني، Unsigned preset). مفيش أسرار هنا.
     const CLOUD_NAME = 'yxrk4doz';
     const UPLOAD_PRESET = 'zchat_unsigned';
@@ -1246,11 +1276,11 @@
         return null;
     }
 
-    function setAvatarContent(box, url, fallback) {
+    function setAvatarContent(box, url, fallback, allowDownload) {
         box.replaceChildren();
         if (validImg(url)) {
             const img = h('img', { src: url });
-            img.addEventListener('click', (e) => { e.stopPropagation(); viewFullScreenImage(url); });
+            img.addEventListener('click', (e) => { e.stopPropagation(); viewFullScreenImage(url, !!allowDownload); });
             box.appendChild(img);
         } else {
             box.textContent = fallback;
@@ -1287,10 +1317,10 @@
             : d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
     }
 
-    function buildChatItem({ avatarUrl, fallback, name, sub, online, bg, time, unread, mentioned }) {
+    function buildChatItem({ avatarUrl, fallback, name, sub, online, bg, time, unread, mentioned, avatarDownloadable }) {
         const av = h('div', { class: 'avatar' });
         if (bg) av.style.background = bg;
-        setAvatarContent(av, avatarUrl, fallback);
+        setAvatarContent(av, avatarUrl, fallback, avatarDownloadable);
         if (online !== undefined) av.appendChild(h('div', { class: 'online-indicator' + (online ? ' active' : '') }));
         const item = h('div', { class: 'chat-item' + (unread ? ' has-unread' : '') }, av,
             h('div', { class: 'chat-info' },
@@ -1379,9 +1409,10 @@
 
     window.copyMyId = function () { if (myId) copyToClipboard(myHandle || myId, 'الـ Username الخاص بك'); };
 
-    window.viewFullScreenImage = function (src) {
+    window.viewFullScreenImage = function (src, allowDownload) {
         if (!validImg(src)) return;
         $('fullScreenImage').src = src;
+        $('imgModalDownloadBtn').style.display = allowDownload ? '' : 'none';
         openModal('imageModal');
     };
     window.downloadFullScreenImage = function () {
@@ -1389,12 +1420,12 @@
         if (src) triggerDownload(src, 'image.jpg');
     };
     window.viewMyAvatar = function () {
-        if (myAvatar) viewFullScreenImage(myAvatar);
+        if (myAvatar) viewFullScreenImage(myAvatar, true);
         else notify('ليس لديك صورة بروفايل حالياً!');
     };
 
     let activeRoomAvatarUrl = '';
-    window.viewRoomAvatar = function () { if (activeRoomAvatarUrl) viewFullScreenImage(activeRoomAvatarUrl); };
+    window.viewRoomAvatar = function () { if (activeRoomAvatarUrl) viewFullScreenImage(activeRoomAvatarUrl, currentRoomType === 'group'); };
 
     function setupPresence() {
         const r = ref(db, `users_directory/${myId}/online`);
@@ -1516,7 +1547,7 @@
         $('authScreen').style.display = 'none';
         $('mainDashboard').style.display = 'flex';
         $('userBadge').textContent = savedNickname;
-        $('myUserIdBadge').textContent = `‎@${myHandle || myId} (Copy)`;
+        $('myUserIdBadge').textContent = `‎@${myHandle || myId} (📋 نسخ)`;
         setAvatarContent($('myHeaderAvatar'), myAvatar, firstChar(savedNickname));
         loadChatCache();
         renderMyProfile();
@@ -1969,6 +2000,13 @@
             if (friend.exists()) return notify('هذا الشخص موجود بالفعل في أصدقائك.');
             await set(ref(db, `message_requests/${targetId}/${myId}`), { senderId: myId, senderName: savedNickname });
             notify('تم إرسال الطلب بنجاح!');
+            $('searchResultsSection').style.display = 'none';
+            $('searchInput').value = '';
+            searchQ = '';
+            renderChatList();
+            $('addFriendBox').style.display = 'none';
+            $('addFriendInput').value = '';
+            $('addFriendResult').replaceChildren();
         } catch (e) {
             console.error(e);
             notify('تعذر إرسال الطلب.');
@@ -2057,11 +2095,11 @@
             const now = Date.now();
             const updates = {
                 [`groups/${groupId}`]: { id: groupId, name, description: desc, avatar: cgAvatarDataUrl || '', creatorId: myId, mode: 'all', allowMemberAdd: false, timestamp: now },
-                [`group_members/${groupId}/${myId}`]: { role: 'admin', nickname: savedNickname },
+                [`group_members/${groupId}/${myId}`]: { role: 'admin', nickname: savedNickname, joinedAt: now },
                 [`user_groups/${myId}/${groupId}`]: { timestamp: now }
             };
             for (const u of pkSelected.values()) {
-                updates[`group_members/${groupId}/${u.userId}`] = { role: 'member', nickname: u.nickname };
+                updates[`group_members/${groupId}/${u.userId}`] = { role: 'member', nickname: u.nickname, joinedAt: now };
                 updates[`user_groups/${u.userId}/${groupId}`] = { timestamp: now };
             }
             await update(ref(db), updates);
@@ -2095,7 +2133,7 @@
             if (ib?.text) sub = (ib.senderId === myId ? 'أنت: ' : (c.type === 'group' ? `${nickOf(ib.senderId, ib.sender)}: ` : '')) + ib.text;
             if (c.saved) sub = ib?.text || 'احفظ ملاحظات وصور وملفات لنفسك';
             const item = buildChatItem(c.type === 'group'
-                ? { avatarUrl: c.avatar, fallback: '👥', name: dispName(c), sub, bg: '#1f2c34', time: ib?.ts, unread, mentioned: !roomIsOpen(c.id) && !!ib?.mentioned }
+                ? { avatarUrl: c.avatar, fallback: '👥', name: dispName(c), sub, bg: '#1f2c34', time: ib?.ts, unread, mentioned: !roomIsOpen(c.id) && !!ib?.mentioned, avatarDownloadable: true }
                 : { avatarUrl: c.avatar, fallback: c.saved ? '🔖' : (c.hasUser ? firstChar(c.name) : '💬'), name: dispName(c), sub, bg: c.saved ? '#b7791f' : undefined, time: ib?.ts, unread });
             attachLongPress(item,
                 () => { if (!c.saved) showChatOptions(c.id, shownName(c), c.type, c.type === 'group' ? c.id : c.key, c.partnerId || null); },
@@ -2379,6 +2417,19 @@
     let unsubAdd = null, unsubChange = null, unsubRemove = null, unsubPartnerRead = null;
     let partnerReadTs = 0;
     let currentGroupMembersList = [];
+    let currentRoomAmAdmin = false;
+    let currentPinnedMsgId = null, unsubPinned = null;
+    let lastRenderedDay = null;
+    const senderAvatarCache = new Map();
+    async function getSenderAvatarUrl(uid) {
+        if (senderAvatarCache.has(uid)) return senderAvatarCache.get(uid);
+        try {
+            const s = await get(ref(db, `users_directory/${uid}`));
+            const url = s.exists() ? (s.val().avatar || '') : '';
+            senderAvatarCache.set(uid, url);
+            return url;
+        } catch (e) { return ''; }
+    }
     let roomToken = 0;
     const roomMsgs = new Map();   // msgId -> data
     const mediaCache = new Map(); // mediaId -> blob URL
@@ -2388,8 +2439,11 @@
         if (unsubChange) unsubChange();
         if (unsubRemove) unsubRemove();
         if (unsubPartnerRead) unsubPartnerRead();
-        unsubAdd = unsubChange = unsubRemove = unsubPartnerRead = null;
+        if (unsubPinned) unsubPinned();
+        unsubAdd = unsubChange = unsubRemove = unsubPartnerRead = unsubPinned = null;
         partnerReadTs = 0;
+        currentPinnedMsgId = null;
+        lastRenderedDay = null;
     }
 
     function refreshTicks() {
@@ -2406,7 +2460,7 @@
         mediaCache.clear();
     }
 
-    $('btnBackToDashboard').onclick = () => {
+    function backToDashboard() {
         if (typeof cancelRecording === 'function') cancelRecording();
         $('mentionPanel').style.display = 'none';
         stopRoomListeners();
@@ -2422,7 +2476,8 @@
         $('roomAvatarBox').style.display = 'none';
         loadAcceptedChats();
         loadGroupsList();
-    };
+    }
+    $('btnBackToDashboard').onclick = backToDashboard;
     $('btnSendRoomMsg').onclick = sendRoomMessage;
     // منع المتصفح من سحب التركيز من خانة الكتابة عند الضغط على إرسال (عشان الكيبورد يفضل فاتح)
     $('btnSendRoomMsg').addEventListener('mousedown', (e) => e.preventDefault());
@@ -2474,8 +2529,10 @@
                         ? Object.entries(memSnap.val()).map(([uid, v]) => ({ userId: uid, nickname: v.nickname || uid }))
                         : [];
                 } catch (e) { currentGroupMembersList = []; }
+                update(ref(db, `group_reads/${roomId}`), { [myId]: Date.now() }).catch(() => {});
             } else {
                 currentGroupMembersList = [];
+                currentRoomAmAdmin = false;
                 activePartnerUserId = partnerId || partnerFromChatId(roomId);
                 activeChatPath = `private_chats/${roomId}`;
                 if (activePartnerUserId && activePartnerUserId !== myId) {
@@ -2498,16 +2555,30 @@
         }
         if (token !== roomToken) return;
 
+        unsubPinned = onValue(ref(db, `pinned_messages/${roomId}`), (snap) => {
+            const p = snap.val();
+            currentPinnedMsgId = p ? p.msgId : null;
+            renderPinBar(p);
+        });
+
         const chatRef = ref(db, activeChatPath);
         unsubAdd = onChildAdded(chatRef, (snap) => {
             const data = snap.val();
             if (!data) return;
             roomMsgs.set(snap.key, data);
             if (data.deletedFor && data.deletedFor[myId]) return;
+            const day = new Date(data.timestamp || Date.now()).toDateString();
+            if (day !== lastRenderedDay) {
+                lastRenderedDay = day;
+                box.appendChild(h('div', { class: 'center-chip' }, dateSepLabel(data.timestamp || Date.now())));
+            }
             box.appendChild(renderMessage(snap.key, data, roomId, type));
             box.scrollTop = box.scrollHeight;
             if (type === 'private' && data.senderId !== myId) {
                 update(ref(db, `private_reads/${roomId}`), { [myId]: Date.now() }).catch(() => {});
+            }
+            if (type === 'group') {
+                update(ref(db, `group_reads/${roomId}`), { [myId]: Date.now() }).catch(() => {});
             }
         });
         unsubChange = onChildChanged(chatRef, (snap) => {
@@ -2566,6 +2637,15 @@
         if (data.text) bubble.append(h('div', { style: 'margin-top:4px;' }, data.text));
     }
 
+    function dateSepLabel(ts) {
+        const d = new Date(ts), now = new Date();
+        const sameDay = (a, b) => a.toDateString() === b.toDateString();
+        if (sameDay(d, now)) return 'اليوم';
+        const y = new Date(now); y.setDate(y.getDate() - 1);
+        if (sameDay(d, y)) return 'أمس';
+        return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
     function appendTextWithMentions(bubble, text) {
         const re = /@[^\s@]+/g;
         let last = 0, m;
@@ -2578,8 +2658,10 @@
     }
 
     function renderMessage(msgId, data, roomId, type) {
+        if (data.type === 'system') {
+            return h('div', { id: `msg_${msgId}`, class: 'center-chip' }, String(data.text || ''));
+        }
         const bubble = h('div', {
-            id: `msg_${msgId}`,
             class: 'message-bubble' + (data.senderId === myId ? ' my-msg' : '')
         });
         if (data.forwarded) bubble.appendChild(h('div', { style: 'font-size:11px; color:var(--text-muted); font-style:italic; margin-bottom:2px;' }, '↪️ تم إعادة توجيهها'));
@@ -2597,7 +2679,7 @@
             renderMediaBody(bubble, data, msgId, roomId, type);
         } else if (data.type === 'image' && validImg(data.url)) {          // رسائل قديمة
             const img = h('img', { src: data.url, style: 'max-width:200px; max-height:260px; border-radius:8px; cursor:pointer; display:block;' });
-            img.addEventListener('click', () => viewFullScreenImage(data.url));
+            img.addEventListener('click', () => viewFullScreenImage(data.url, true));
             bubble.append(img);
             if (data.text) bubble.append(h('div', {}, data.text));
         } else if (data.type === 'audio' && validAudio(data.url)) {         // رسائل قديمة
@@ -2629,6 +2711,18 @@
             attachLongPress(bubble, () => openMsgOptions(roomId, msgId, type, data.senderId));
             attachSwipeReply(bubble, msgId);
         }
+        if (type === 'group' && data.senderId !== myId) {
+            const row = h('div', { class: 'msg-row-group' });
+            const avWrap = h('div', { class: 'msg-row-avatar' }, firstChar(nickOf(data.senderId, data.sender)));
+            avWrap.addEventListener('click', (e) => { e.stopPropagation(); openUserProfile(data.senderId); });
+            const cachedUrl = senderAvatarCache.get(data.senderId);
+            if (cachedUrl) avWrap.replaceChildren(h('img', { src: cachedUrl }));
+            else getSenderAvatarUrl(data.senderId).then((url) => { if (url) avWrap.replaceChildren(h('img', { src: url })); });
+            row.append(avWrap, bubble);
+            row.id = `msg_${msgId}`;
+            return row;
+        }
+        bubble.id = `msg_${msgId}`;
         return bubble;
     }
 
@@ -2731,6 +2825,15 @@
             viewerOnceUrl = url;
         }
         body.append(el);
+        if (kind === 'audio') {
+            const speeds = [1, 1.5, 2];
+            let si = 0;
+            const speedBtn = h('button', {
+                style: 'margin-top:10px; background:var(--accent); color:var(--on-accent); border:none; padding:8px 16px; border-radius:20px; font-weight:bold; cursor:pointer; display:block;',
+                onclick: () => { si = (si + 1) % speeds.length; el.playbackRate = speeds[si]; speedBtn.textContent = (speeds[si] === 1 ? '1' : speeds[si]) + 'x'; }
+            }, '1x');
+            body.append(speedBtn);
+        }
         $('mediaViewerTitle').textContent = (once ? '👁️ عرض مرة واحدة — ' : '') + (name || '');
         const dlBtn = $('mediaViewerDownloadBtn');
         if (!once && (kind === 'image' || kind === 'video')) {
@@ -2763,7 +2866,72 @@
         selectedMsgTypeForAction = type;
         selectedMsgSenderId = senderId;
         $('btnDeleteMsgAll').style.display = (senderId === myId || isOwner()) ? 'block' : 'none';
+        const canPin = type === 'private' || currentRoomAmAdmin;
+        const pinBtn = $('btnPinMsg');
+        if (canPin) {
+            pinBtn.style.display = 'block';
+            pinBtn.textContent = currentPinnedMsgId === msgId ? '📌 إلغاء التثبيت' : '📌 تثبيت';
+        } else {
+            pinBtn.style.display = 'none';
+        }
+        $('btnReadBy').style.display = (type === 'group' && senderId === myId) ? 'block' : 'none';
         openModal('msgOptionsModal');
+    };
+
+    // ================= تثبيت الرسائل =================
+    function renderPinBar(p) {
+        const bar = $('pinBar');
+        if (!p) { bar.style.display = 'none'; return; }
+        $('pinBarText').textContent = `${p.senderName ? p.senderName + ': ' : ''}${p.text || ''}`;
+        bar.style.display = 'flex';
+        const canUnpin = currentRoomType === 'private' || currentRoomAmAdmin;
+        $('pinBarUnpinBtn').style.display = canUnpin ? '' : 'none';
+    }
+
+    window.jumpToPinnedMsg = function () { if (currentPinnedMsgId) jumpToMsg(currentPinnedMsgId); };
+
+    window.unpinMessage = async function () {
+        if (!currentRoomId) return;
+        try { await remove(ref(db, `pinned_messages/${currentRoomId}`)); }
+        catch (e) { console.error(e); notify('تعذر إلغاء التثبيت.'); }
+    };
+
+    window.togglePinFromOptions = async function () {
+        const roomId = selectedRoomIdForMsg, msgId = selectedMsgIdForAction;
+        closeModal('msgOptionsModal');
+        try {
+            if (currentPinnedMsgId === msgId) { await remove(ref(db, `pinned_messages/${roomId}`)); return; }
+            const m = roomMsgs.get(msgId);
+            if (!m) return;
+            await set(ref(db, `pinned_messages/${roomId}`), {
+                msgId, text: replyPreviewOf(m).slice(0, 100),
+                senderName: m.senderId === myId ? 'أنت' : nickOf(m.senderId, m.sender || ''),
+                timestamp: Date.now()
+            });
+            notify('تم تثبيت الرسالة.');
+        } catch (e) { console.error(e); notify('تعذر تثبيت الرسالة.'); }
+    };
+
+    // ================= مين شاف الرسالة (جروب فقط) =================
+    window.showReadBy = async function () {
+        const roomId = selectedRoomIdForMsg, msgId = selectedMsgIdForAction;
+        closeModal('msgOptionsModal');
+        const m = roomMsgs.get(msgId);
+        if (!m) return;
+        const list = $('readByListContainer');
+        list.replaceChildren(h('div', { class: 'no-results' }, 'جاري التحميل...'));
+        openModal('readByModal');
+        try {
+            const readsSnap = await get(ref(db, `group_reads/${roomId}`));
+            const reads = readsSnap.exists() ? readsSnap.val() : {};
+            const ts = m.timestamp || 0;
+            const readers = currentGroupMembersList.filter((mm) => mm.userId !== myId && (reads[mm.userId] || 0) >= ts);
+            if (!readers.length) { list.replaceChildren(h('div', { class: 'no-results' }, 'محدش شافها لسه.')); return; }
+            list.replaceChildren(...readers.map((r) => h('div', { class: 'request-card' }, h('span', {}, r.nickname))));
+        } catch (e) {
+            console.error(e);
+            list.replaceChildren(h('div', { class: 'no-results' }, 'تعذر التحميل.'));
+        }
     };
 
     function msgPath() {
@@ -2831,7 +2999,7 @@
         if (!all.length) list.appendChild(h('div', { class: 'no-results' }, 'مفيش شاتات تقدر تعيد التوجيه ليها'));
         for (const c of all) {
             const item = buildChatItem(c.type === 'group'
-                ? { avatarUrl: c.avatar, fallback: '👥', name: dispName(c), sub: 'جروب' }
+                ? { avatarUrl: c.avatar, fallback: '👥', name: dispName(c), sub: 'جروب', avatarDownloadable: true }
                 : { avatarUrl: c.avatar, fallback: c.saved ? '🔖' : (c.hasUser ? firstChar(c.name) : '💬'), name: dispName(c), sub: '' });
             item.addEventListener('click', () => forwardMessageTo(c));
             list.appendChild(item);
@@ -3406,7 +3574,7 @@
         '😀': '😀😃😄😁😆😅😂🤣🥲☺️😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🤩🥳😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🤗🤔🤭🤫🤥😶😐😑😬🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👹👺🤡💩👻💀☠️👽👾🤖🎃😺😸😹😻😼😽🙀😿😾',
         '👍': '👍👎👌✌️🤞🤟🤘🤙👈👉👆👇☝️✋🤚🖐️🖖👋🤏🤝👏🙌👐🤲🙏✍️💅🤳💪🦾🦵🦶👂👃🧠👀👁️👅👄🫶🫡',
         '❤️': '❤️🧡💛💚💙💜🖤🤍🤎💔❣️💕💞💓💗💖💘💝💟♥️💋💌🔥✨⭐🌟💫💥💯💢💦💨💤🎉🎊🎁🎈🏆🥇🥈🥉🏅🎖️👑💎',
-        '🐶': '🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐒🐔🐧🐦🐤🦆🦅🦉🦇🐺🐗🐴🦄🐝🐛🦋🐌🐞🐜🦟🦗🕷️🦂🐢🐍🦎🐙🦑🦐🦀🐡🐠🐟🐬🐳🐋🦈🐊🐅🐆🦓🦍🐘🦏🐪🐫🦒🦘🐃🐂🐄🐎🐖🐏🐑🦙🐐🦌🐕🐩🐈🐓🦃🕊️🐇🐁🐀🐿️🦔🐦‍🔥🪼🦪🦩🦨🐕‍🦺🦮🫏🐾🦠🌵🎄🌲🌳🌴🌱🌿☘️🍀🍁🍂🍃🌺🌻🌹🌷🌸💐🌼🍄🌍🌙🌞🌝☀️🌫🌪⛄💦☔☂️💧🌀🌒🌓🌔🌕🌖🌗🌘⛅☁️🌧️⛈️❄️☃️🌈🌊',
+        '🐶': '🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐒🐔🐧🐦🐤🦆🦅🦉🦇🐺🐗🐴🦄🐝🐛🦋🐌🐞🐜🦟🦗🕷️🦂🐢🐍🦎🐙🦑🦐🦀🐡🐠🐟🐬🐳🐋🦈🐊🐅🐆🦓🦍🐘🦏🐪🐫🦒🦘🐃🐂🐄🐎🐖🐏🐑🦙🐐🦌🐕🐩🐈🐓🦃🕊️🐇🐁🐀🐿️🦔🌵🎄🌲🌳🌴🌱🌿☘️🍀🍁🍂🍃🌺🌻🌹🌷🌸💐🌼🍄🌍🌙🌞🌝☀️⛅☁️🌧️⛈️❄️☃️🌈🌊',
         '🍔': '🍎🍏🍐🍊🍋🍌🍉🍇🍓🍈🍒🍑🥭🍍🥥🥝🍅🍆🥑🥦🥬🥒🌶️🌽🥕🧄🧅🥔🍠🥐🥯🍞🥖🧀🥚🍳🧈🥞🧇🥓🥩🍗🍖🌭🍔🍟🍕🥪🥙🧆🌮🌯🥗🥘🍝🍜🍲🍛🍣🍱🥟🍤🍙🍚🍘🍥🥠🍢🍡🍧🍨🍦🥧🧁🍰🎂🍮🍭🍬🍫🍿🍩🍪🌰🥜🍯🥛🍼☕🍵🧃🥤🍶🍺🍻🥂🍷🥃🍸🍹🧉🧊🥄🍴🍽️',
         '⚽': '⚽🏀🏈⚾🥎🎾🏐🏉🥏🎱🏓🏸🏒🏑🥍🏏🥅⛳🏹🎣🥊🥋🎽🛹🛼⛸️🥌🎿⛷️🏂🏋️🤸🤼🤺🏇🏊🚴🧘🎮🕹️🎲🧩♟️🎯🎳🎰🎨🎭🎬🎤🎧🎼🎹🥁🎷🎺🎸🎻',
         '✈️': '🚗🚕🚙🚌🚎🏎️🚓🚑🚒🚐🚚🚛🚜🛵🏍️🚲🛴🚨🚔🚍🚘🚖🚡🚠🚟🚃🚋🚞🚝🚄🚅🚈🚂🚆🚇🚊🚉✈️🛫🛬🛩️💺🚁🚀🛸⛵🚤🛥️🛳️⛴️🚢⚓⛽🚧🚦🚥🗺️🗿🗽🗼🏰🏯🏟️🎡🎢🎠⛲⛱️🏖️🏝️🏜️🌋⛰️🏔️🗻🏕️⛺🏠🏡🏢🏥🏦🏨🏪🏫🕌🕋⛪🌅🌄🌃🌉🌌',
@@ -3669,8 +3837,16 @@
         typingUnsub = onValue(ref(db, `typing/${rid}`), (snap) => {
             const v = snap.val() || {};
             const show = () => {
-                const on = Object.entries(v).some(([id, ts]) => id !== myId && Date.now() - ts < 5000);
-                $('typingLine').style.display = on ? 'block' : 'none';
+                const line = $('typingLine');
+                const ids = Object.entries(v).filter(([id, ts]) => id !== myId && Date.now() - ts < 5000).map(([id]) => id);
+                if (!ids.length) { line.style.display = 'none'; return; }
+                if (currentRoomType === 'group') {
+                    const names = ids.map((id) => nickOf(id, currentGroupMembersList.find((m) => m.userId === id)?.nickname || 'عضو'));
+                    line.textContent = names.length === 1 ? `✍️ ${names[0]} بيكتب...` : names.length === 2 ? `✍️ ${names[0]} و ${names[1]} بيكتبوا...` : `✍️ ${names.length} أشخاص بيكتبوا...`;
+                } else {
+                    line.textContent = '✍️ يكتب الآن...';
+                }
+                line.style.display = 'block';
             };
             show(); clearTimeout(t); t = setTimeout(show, 5200);
         });
@@ -3739,7 +3915,8 @@
     window.filterChat = function (q) {
         q = q.trim().toLowerCase();
         document.querySelectorAll('#roomMessagesBox .message-bubble').forEach((b) => {
-            b.style.display = !q || b.textContent.toLowerCase().includes(q) ? '' : 'none';
+            const target = b.closest('.msg-row-group') || b;
+            target.style.display = !q || b.textContent.toLowerCase().includes(q) ? '' : 'none';
         });
     };
 
@@ -3885,6 +4062,7 @@
         const grp = grpSnap.val() || {};
         const role = memSnap.exists() ? memSnap.val().role : null;
         const isMemAdmin = role === 'admin' || role === 'supervisor';
+        currentRoomAmAdmin = isMemAdmin || isOwner();
 
         const locked = grp.mode === 'admins_only' && !isMemAdmin && !isOwner();
         $('roomInputBoxContainer').style.display = locked ? 'none' : 'flex';
@@ -3896,7 +4074,7 @@
     let giDescExpanded = false;
     window.tapRoomHeader = function () {
         if (currentRoomType === 'group') openGroupInfo();
-        else if (activeRoomAvatarUrl) viewFullScreenImage(activeRoomAvatarUrl);
+        else if (activeRoomAvatarUrl) viewFullScreenImage(activeRoomAvatarUrl, currentRoomType === 'group');
     };
 
     window.openGroupInfo = async function () {
@@ -3916,7 +4094,7 @@
 
             $('giName').textContent = grp.name || '';
             $('giCount').textContent = `جروب · ${Object.keys(members).length} عضو`;
-            setAvatarContent($('giAvatar'), grp.avatar, '👥');
+            setAvatarContent($('giAvatar'), grp.avatar, '👥', true);
             const descEl = $('giDesc');
             descEl.textContent = grp.description || 'مفيش وصف للجروب';
             descEl.classList.add('clamp');
@@ -3979,7 +4157,51 @@
                 h('div', {}, btns)));
         }
         $('giMembersList').replaceChildren(...rows);
+        giRenderLeftLog();
     }
+
+    async function giRenderLeftLog() {
+        const box = $('giLeftLog');
+        if (!box || !activeGroupId) return;
+        box.replaceChildren('جاري التحميل...');
+        try {
+            const snap = await get(ref(db, `group_left_log/${activeGroupId}`));
+            if (!snap.exists()) { box.replaceChildren(h('div', {}, 'محدش غادر لسه.')); return; }
+            const entries = Object.values(snap.val()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)).slice(0, 30);
+            box.replaceChildren(...entries.map((e) => h('div', {},
+                `${e.nickname || 'عضو'} — ${e.reason === 'kicked' ? 'تم طرده' : 'غادر'} — ${fmtTime(e.timestamp)}`)));
+        } catch (e) { console.error(e); box.replaceChildren(h('div', {}, 'تعذر التحميل.')); }
+    }
+
+    // ================= مغادرة الجروب =================
+    window.leaveGroupAction = async function () {
+        if (!activeGroupId) return;
+        if (!confirm('متأكد إنك عايز تغادر الجروب؟')) return;
+        const groupId = activeGroupId;
+        try {
+            const memSnap = await get(ref(db, `group_members/${groupId}`));
+            if (!memSnap.exists()) return;
+            const members = memSnap.val();
+            const myRole = members[myId]?.role;
+            const updates = {};
+            if (myRole === 'admin') {
+                const others = Object.entries(members).filter(([uid]) => uid !== myId);
+                if (others.length) {
+                    others.sort((a, b) => (a[1].joinedAt || 0) - (b[1].joinedAt || 0));
+                    const [promoteId] = others[0];
+                    updates[`group_members/${groupId}/${promoteId}/role`] = 'admin';
+                }
+            }
+            updates[`group_members/${groupId}/${myId}`] = null;
+            updates[`user_groups/${myId}/${groupId}`] = null;
+            await update(ref(db), updates);
+            await push(ref(db, `group_left_log/${groupId}`), { userId: myId, nickname: savedNickname, timestamp: Date.now(), reason: 'left' });
+            await push(ref(db, `group_chats/${groupId}`), { type: 'system', text: `${savedNickname} غادر المجموعة`, timestamp: Date.now() });
+            notify('تم مغادرة الجروب.');
+            closeGroupInfo();
+            backToDashboard();
+        } catch (e) { console.error(e); notify('تعذر مغادرة الجروب.'); }
+    };
 
     function giRenderMedia() {
         const grid = $('giMediaGrid');
@@ -4075,9 +4297,10 @@
             const uSnap = await get(ref(db, `users_directory/${friendId}`));
             const uName = uSnap.exists() ? uSnap.val().nickname : 'عضو';
             await update(ref(db), {
-                [`group_members/${activeGroupId}/${friendId}`]: { role: 'member', nickname: uName },
+                [`group_members/${activeGroupId}/${friendId}`]: { role: 'member', nickname: uName, joinedAt: Date.now() },
                 [`user_groups/${friendId}/${activeGroupId}`]: { timestamp: Date.now() }
             });
+            push(ref(db, `group_chats/${activeGroupId}`), { type: 'system', text: `${uName} انضم للمجموعة`, timestamp: Date.now() }).catch(() => {});
             notify('تم إضافة العضو للجروب وظهوره لديه بنجاح!');
             $('giAddInline').style.display = 'none';
             const memSnap = await get(ref(db, `group_members/${activeGroupId}`));
@@ -4089,10 +4312,13 @@
     window.kickGroupMember = async function (groupId, memberId) {
         if (!confirm('متأكد إنك عايز تطرد العضو ده؟')) return;
         try {
+            const kickedName = nickOf(memberId, window.__giMembers?.[memberId]?.nickname || 'عضو');
             await update(ref(db), {
                 [`group_members/${groupId}/${memberId}`]: null,
                 [`user_groups/${memberId}/${groupId}`]: null
             });
+            push(ref(db, `group_left_log/${groupId}`), { userId: memberId, nickname: kickedName, timestamp: Date.now(), reason: 'kicked' }).catch(() => {});
+            push(ref(db, `group_chats/${groupId}`), { type: 'system', text: `تم طرد ${kickedName} من المجموعة`, timestamp: Date.now() }).catch(() => {});
             notify('تم طرد العضو.');
             const memSnap = await get(ref(db, `group_members/${groupId}`));
             window.__giMembers = memSnap.exists() ? memSnap.val() : {};
