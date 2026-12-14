@@ -333,7 +333,7 @@
         .room-messages { padding: 16px 14px; gap: 10px; }
         .message-bubble { max-width: 78%; padding: 9px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.55; background: var(--bg-their-msg); box-shadow: none; border-top-right-radius: 6px; }
         .message-bubble.my-msg { background: var(--bg-my-msg); border: 1px solid rgba(232,184,74,.22); border-top-right-radius: 16px; border-top-left-radius: 6px; }
-        .message-bubble > b:first-child { color: var(--accent); font-size: 12px; }
+        .message-bubble > b:first-child { color: var(--accent); font-size: 12px; display: block; margin-bottom: 2px; }
         .message-bubble.my-msg > b:first-child { display: none; }
         .reply-quote { background: rgba(0,0,0,.28); border-right: 3px solid var(--accent); border-radius: 10px; padding: 6px 10px; }
         .reply-quote b { font-weight: 800; }
@@ -383,7 +383,7 @@
         #emojiTabs button.on { border-bottom-color: var(--accent); }
 
         /* ================= تحديث 1: أيقونات + لمسة زجاجية + صفحات ================= */
-        .svgi { fill: currentColor; fill-opacity: .10; stroke: currentColor; display: block; }
+        .svgi { fill: none; stroke: currentColor; display: block; }
         .nav-btn .ni { filter: none !important; width: 50px; height: 32px; border-radius: 14px; display: flex; align-items: center; justify-content: center; transition: background .15s, box-shadow .15s; }
         .nav-btn.active .ni { background: rgba(232,184,74,.16); box-shadow: 0 0 14px rgba(232,184,74,.28), inset 0 0 0 1px rgba(232,184,74,.45); }
         .nav-btn.active .svgi { fill-opacity: .30; }
@@ -641,8 +641,6 @@
         <div class="ap-item" onclick="pickAttach('file')"><div class="ap-circ" style="background:#6366f1">📄</div>ملف</div>
         <div class="ap-item" onclick="pickAttach('camera')"><div class="ap-circ" style="background:#ec4899">📷</div>كاميرا</div>
         <div class="ap-item" onclick="pickAttach('gallery')"><div class="ap-circ" style="background:#8b5cf6">🖼️</div>معرض الصور</div>
-        <div class="ap-item" onclick="pickAttach('audio')"><div class="ap-circ" style="background:#f59e0b">🎤</div>تسجيل صوت</div>
-        <div class="ap-item" onclick="pickAttach('sticker')"><div class="ap-circ" style="background:#10b981">🎟️</div>ملصق</div>
     </div>
 
     <div id="cameraModal" class="modal-overlay" style="z-index:2600;">
@@ -1074,7 +1072,7 @@
             <div class="input-pill">
                 <button onclick="toggleEmoji()" class="pill-icon-btn" title="إيموجي وملصقات"><svg class="svgi" width="21" height="21" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8 14c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4"/></svg></button>
                 <input type="text" id="roomMessageInput" placeholder="Message" onkeypress="handleRoomKeyPress(event)">
-                <button onclick="toggleAttach()" class="pill-icon-btn" title="إرسال مرفق (صورة، فيديو، صوت، ملف)"><svg class="svgi" width="21" height="21" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3L18 10a3 3 0 0 0 -4 -4L7.5 12.5a4.5 4.5 0 1 0 6 6"/></svg></button>
+                <button id="btnToggleAttach" onclick="toggleAttach()" class="pill-icon-btn" title="إرسال مرفق (صورة، فيديو، ملف)"><svg class="svgi" width="21" height="21" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3L18 10a3 3 0 0 0 -4 -4L7.5 12.5a4.5 4.5 0 1 0 6 6"/></svg></button>
             </div>
             <button id="btnMic" onclick="toggleRecord()" title="تسجيل رسالة صوتية"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0H3a9 9 0 0 0 8 8.94V22h2v-2.06A9 9 0 0 0 21 11h-2z"/></svg></button>
             <button id="btnSendRoomMsg" title="إرسال" style="display:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
@@ -2665,7 +2663,7 @@
             class: 'message-bubble' + (data.senderId === myId ? ' my-msg' : '')
         });
         if (data.forwarded) bubble.appendChild(h('div', { style: 'font-size:11px; color:var(--text-muted); font-style:italic; margin-bottom:2px;' }, '↪️ تم إعادة توجيهها'));
-        bubble.appendChild(h('b', {}, `${nickOf(data.senderId, data.sender)}: `));
+        bubble.appendChild(h('b', {}, nickOf(data.senderId, data.sender)));
 
         if (data.reply && data.reply.id) {
             const q = h('div', { class: 'reply-quote' },
@@ -3758,7 +3756,13 @@
         }
     };
     // الضغط على خانة الكتابة يقفل قايمة الإيموجي (والكيبورد يفتح)
-    $('roomMessageInput').addEventListener('pointerdown', () => toggleEmoji(false));
+    $('roomMessageInput').addEventListener('pointerdown', () => { toggleEmoji(false); $('attachPanel')?.classList.remove('open'); });
+    document.addEventListener('pointerdown', (e) => {
+        const p = $('attachPanel');
+        if (p && p.classList.contains('open') && !p.contains(e.target) && !e.target.closest('#btnToggleAttach')) {
+            p.classList.remove('open');
+        }
+    });
 
     function insertEmoji(e) {
         const inp = $('roomMessageInput');
