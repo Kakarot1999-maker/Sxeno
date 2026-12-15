@@ -194,6 +194,9 @@
         .room-input-box button {
             background: var(--accent); border: none; color: white; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; flex-shrink: 0;
         }
+        .room-input-box button.pill-icon-btn {
+            background: none; color: var(--accent); padding: 0 6px; border-radius: 0; font-weight: normal;
+        }
         .setting-group { border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 12px; }
         .setting-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 4px; font-weight: bold; }
 
@@ -619,7 +622,7 @@
     <!-- نافذة عرض الصورة بكبر الشاشة (الصور القديمة والبروفايل) -->
     <div id="imageModal" class="modal-overlay" onclick="closeModal('imageModal')">
         <div style="text-align:center; max-width:90%; max-height:90%; position:relative;">
-            <button id="imgModalDownloadBtn" onclick="event.stopPropagation(); downloadFullScreenImage()" style="position:absolute; top:-38px; left:0; background:none; border:none; color:white; font-size:20px; cursor:pointer;" title="تحميل">⬇️</button>
+            <button id="imgModalDownloadBtn" onclick="event.stopPropagation(); downloadFullScreenImage()" style="position:absolute; top:-38px; left:0; background:none; border:none; color:white; cursor:pointer;" title="تحميل"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
             <img id="fullScreenImage" src="" style="max-width:100%; max-height:80vh; border-radius:10px; object-fit:contain;">
         </div>
     </div>
@@ -629,7 +632,7 @@
         <div style="width:94%; max-width:520px; text-align:center;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; color:white; gap:10px;">
                 <span id="mediaViewerTitle" style="font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; text-align:right;"></span>
-                <button id="mediaViewerDownloadBtn" style="display:none; background:none; border:none; color:white; font-size:20px; cursor:pointer;" title="تحميل">⬇️</button>
+                <button id="mediaViewerDownloadBtn" style="display:none; background:none; border:none; color:white; cursor:pointer;" title="تحميل"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
                 <button onclick="closeMediaViewer()" style="background:none; border:none; color:white; font-size:22px; cursor:pointer;">✕</button>
             </div>
             <div id="mediaViewerBody"></div>
@@ -638,9 +641,9 @@
 
     <!-- نافذة إرسال مرفق -->
     <div id="attachPanel">
-        <div class="ap-item" onclick="pickAttach('file')"><div class="ap-circ" style="background:#6366f1">📄</div>ملف</div>
-        <div class="ap-item" onclick="pickAttach('camera')"><div class="ap-circ" style="background:#ec4899">📷</div>كاميرا</div>
-        <div class="ap-item" onclick="pickAttach('gallery')"><div class="ap-circ" style="background:#8b5cf6">🖼️</div>معرض الصور</div>
+        <div class="ap-item" onclick="pickAttach('file')"><div class="ap-circ" style="background:#6366f1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5"/></svg></div>ملف</div>
+        <div class="ap-item" onclick="pickAttach('camera')"><div class="ap-circ" style="background:#ec4899"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h2l1-2h7l1 2h2A1.5 1.5 0 0 1 20 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><circle cx="12" cy="13" r="3.3"/></svg></div>كاميرا</div>
+        <div class="ap-item" onclick="pickAttach('gallery')"><div class="ap-circ" style="background:#8b5cf6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6" fill="#fff" stroke="none"/><path d="M4 16.5l5-5 4 4 2.5-2.5L20 17"/></svg></div>معرض الصور</div>
     </div>
 
     <div id="cameraModal" class="modal-overlay" style="z-index:2600;">
@@ -676,7 +679,7 @@
     <div id="chatBgModal" class="modal-overlay">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h3 style="color: var(--accent); margin: 0;">🎨 خلفية الشات</h3>
+                <h3 style="color: var(--accent); margin: 0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-left:5px;"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.8 1.8 0 0 0 1.4-2.9 1.8 1.8 0 0 1 1.4-2.9H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg>خلفية الشات</h3>
                 <button onclick="closeModal('chatBgModal')" style="background:none; border:none; color:var(--danger); font-size:18px; cursor:pointer;">✕</button>
             </div>
             <label style="font-size:13px; color:var(--text-muted); font-weight:bold;">ألوان جاهزة:</label>
@@ -696,7 +699,7 @@
              <button onclick="toggleMuteChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🔕 كتم / إلغاء كتم الإشعارات</button>
              <button onclick="copyPartnerIdFromOptions()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📋 نسخ الـ Username</button>
             <button onclick="blockUserFromChat()" id="blockChatBtn" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🚫 حظر الشخص</button>
-            <button onclick="deleteChatExternalConfirmed()" style="width:100%; background:var(--danger); border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🗑️ حذف الشات</button>
+            <button onclick="deleteChatExternalConfirmed()" style="width:100%; background:var(--danger); border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>حذف الشات</button>
             <button onclick="closeModal('chatOptionsModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;">إلغاء</button>
         </div>
     </div>
@@ -716,8 +719,8 @@
             <button onclick="replyFromOptions()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">↩️ رد</button>
             <button id="btnPinMsg" onclick="togglePinFromOptions()" style="display:none; width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📌 تثبيت</button>
             <button id="btnReadBy" onclick="showReadBy()" style="display:none; width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">👁️ مين شاف الرسالة</button>
-            <button onclick="openForwardPicker()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">↪️ إعادة توجيه</button>
-            <button onclick="deleteMsgForMe()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🗑️ حذف لدي</button>
+            <button onclick="openForwardPicker()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M14 4l6 6-6 6"/><path d="M4 20v-6a4 4 0 0 1 4-4h12"/></svg>إعادة توجيه</button>
+            <button onclick="deleteMsgForMe()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>حذف لدي</button>
             <button id="btnDeleteMsgAll" onclick="deleteMsgForAll()" style="display:none; width:100%; background:var(--danger); border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">❌ حذف لدى الجميع</button>
             <button onclick="closeModal('msgOptionsModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;">إلغاء</button>
         </div>
@@ -727,7 +730,7 @@
     <div id="settingsModal" class="modal-overlay">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                <h3 style="color: var(--accent); margin: 0;">⚙️ الإعدادات</h3>
+                <h3 style="color: var(--accent); margin: 0;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-left:5px;"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>الإعدادات</h3>
                 <button onclick="closeModal('settingsModal')" style="background:none; border:none; color:var(--danger); font-size:18px; cursor:pointer;">✕</button>
             </div>
             <div class="setting-group" onclick="setTimeout(() => document.querySelectorAll('.theme-btn').forEach((b) => b.classList.toggle('on', b.dataset.th === (localStorage.getItem('nexus_theme') || 'purple'))), 0)">
@@ -838,7 +841,7 @@
                     <label style="display:block; font-size:13px; color:var(--text-muted); font-weight:bold; margin-bottom:6px;">الأعضاء اللي غادروا</label>
                     <div id="giLeftLog" style="font-size:12.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:4px; max-height:140px; overflow-y:auto;"></div>
                 </div>
-                <button class="big-btn" style="background:var(--danger); color:#fff; margin:6px 14px 16px;" onclick="leaveGroupAction()">🚪 مغادرة الجروب</button>
+                <button class="big-btn" style="background:var(--danger); color:#fff; margin:6px 14px 16px;" onclick="leaveGroupAction()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-left:4px;"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8"/><path d="M11 12h9M17 8l4 4-4 4"/></svg> مغادرة الجروب</button>
             </div>
             <div id="giPane_media" style="display:none;">
                 <div class="gi-grid" id="giMediaGrid"></div>
@@ -1034,7 +1037,7 @@
             </div>
             <div class="header-actions" id="roomHeaderActions">
                 <button class="btn-icon" onclick="toggleChatSearch()" style="font-size:18px;" title="بحث في المحادثة">🔍</button>
-                <button class="btn-icon" id="btnRoomBg" onclick="openModal('chatBgModal')" style="font-size:18px;" title="خلفية الشات">🎨</button>
+                <button class="btn-icon" id="btnRoomBg" onclick="openModal('chatBgModal')" title="خلفية الشات"><svg class="svgi" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.8 1.8 0 0 0 1.4-2.9 1.8 1.8 0 0 1 1.4-2.9H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg></button>
                 <button class="btn-icon" id="btnGroupMenu" onclick="openGroupInfo()" style="font-size:20px; display:none;" title="معلومات الجروب">⋮</button>
             </div>
         </div>
@@ -1145,7 +1148,7 @@
 
     // ================= ثوابت =================
     const OWNER_ID = "Kakarot_San1999";
-    const LONG_PRESS_MS = 2000;
+    const LONG_PRESS_MS = 450;
     // Cloudinary (حساب مجاني، Unsigned preset). مفيش أسرار هنا.
     const CLOUD_NAME = 'yxrk4doz';
     const UPLOAD_PRESET = 'zchat_unsigned';
@@ -1185,6 +1188,7 @@
         for (const [k, v] of Object.entries(attrs)) {
             if (k === 'class') e.className = v;
             else if (k === 'style') e.style.cssText = v;
+            else if (k === 'html') e.innerHTML = v;
             else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
             else e.setAttribute(k, v);
         }
@@ -2416,6 +2420,7 @@
     let partnerReadTs = 0;
     let currentGroupMembersList = [];
     let currentRoomAmAdmin = false;
+    let groupJoinFilterTs = 0;
     let currentPinnedMsgId = null, unsubPinned = null;
     let lastRenderedDay = null;
     const senderAvatarCache = new Map();
@@ -2490,6 +2495,7 @@
         currentRoomId = roomId;
         currentRoomType = type;
         activeRoomAvatarUrl = '';
+        groupJoinFilterTs = 0;
         clearUnread(roomId);
         watchTyping(roomId);
 
@@ -2526,6 +2532,8 @@
                     currentGroupMembersList = memSnap.exists()
                         ? Object.entries(memSnap.val()).map(([uid, v]) => ({ userId: uid, nickname: v.nickname || uid }))
                         : [];
+                    const myMemberEntry = memSnap.exists() ? memSnap.val()[myId] : null;
+                    groupJoinFilterTs = (myMemberEntry && myMemberEntry.joinedAt) ? myMemberEntry.joinedAt : 0;
                 } catch (e) { currentGroupMembersList = []; }
                 update(ref(db, `group_reads/${roomId}`), { [myId]: Date.now() }).catch(() => {});
             } else {
@@ -2563,6 +2571,7 @@
         unsubAdd = onChildAdded(chatRef, (snap) => {
             const data = snap.val();
             if (!data) return;
+            if (type === 'group' && groupJoinFilterTs && (data.timestamp || 0) < groupJoinFilterTs) return;
             roomMsgs.set(snap.key, data);
             if (data.deletedFor && data.deletedFor[myId]) return;
             const day = new Date(data.timestamp || Date.now()).toDateString();
@@ -2662,7 +2671,7 @@
         const bubble = h('div', {
             class: 'message-bubble' + (data.senderId === myId ? ' my-msg' : '')
         });
-        if (data.forwarded) bubble.appendChild(h('div', { style: 'font-size:11px; color:var(--text-muted); font-style:italic; margin-bottom:2px;' }, '↪️ تم إعادة توجيهها'));
+        if (data.forwarded) bubble.appendChild(h('div', { style: 'font-size:11px; color:var(--text-muted); font-style:italic; margin-bottom:2px;' }, '⤷ تم إعادة توجيهها'));
         bubble.appendChild(h('b', {}, nickOf(data.senderId, data.sender)));
 
         if (data.reply && data.reply.id) {
@@ -4023,6 +4032,14 @@
     let swReg = null;
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').then((r) => { swReg = r; r.update(); }).catch(() => {});
+        let swReloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (swReloaded) return;
+            if (sessionStorage.getItem('zc_sw_reloaded') === '1') return;
+            swReloaded = true;
+            sessionStorage.setItem('zc_sw_reloaded', '1');
+            location.reload();
+        });
     }
 
     // ================= الكاميرا =================
@@ -4469,7 +4486,7 @@
                 pfRow('🔑', 'كلمة السر', '••••••••', editPassword)),
             h('div', { class: 'pf-btns' },
                 h('button', { class: 'main', onclick: copyMyId }, '📋 نسخ الـ Username'),
-                h('button', { onclick: () => openModal('settingsModal') }, '⚙️ الإعدادات')));
+                h('button', { onclick: () => openModal('settingsModal'), html: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:5px;"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>الإعدادات' })));
     }
 
     function editNickname() {
@@ -4584,7 +4601,7 @@
         rows.push(pfRow('@', 'Username', u.handle || uid, () => copyToClipboard(u.handle || uid, 'الـ Username')));
         if (u.link) rows.push(pfRow('🔗', 'الروابط', u.link.replace(/^https?:\/\//, ''), () => { if (/^https?:\/\//i.test(u.link)) window.open(u.link, '_blank', 'noopener'); }));
         const btns = [h('button', { class: 'main', onclick: () => { closeOtherProfile(); startDirectChat(uid, name); } }, '💬 مراسلة')];
-        if (isFriend) btns.push(h('button', { class: 'danger', onclick: async () => { await removeFriend(uid, name); closeOtherProfile(); } }, '🗑️ حذف صديق'));
+        if (isFriend) btns.push(h('button', { class: 'danger', onclick: async () => { await removeFriend(uid, name); closeOtherProfile(); }, html: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:5px;"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>حذف صديق' }));
         else btns.push(h('button', { onclick: () => sendMsgReq(uid) }, '➕ إرسال طلب'));
         $('opBody').replaceChildren(profileTop(u, name, false), h('div', { class: 'pf-card pf-list' }, ...rows), h('div', { class: 'pf-btns' }, ...btns));
     }
