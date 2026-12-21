@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-    <title>Z-Chat - التطبيق المتطور</title>
+    <title>Z-Chat - التطبيق العام </title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0e1013">
     <link rel="apple-touch-icon" href="icon-192.png">
@@ -410,7 +410,7 @@
             box-shadow: 0 3px 10px rgba(0,0,0,.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         #mentionPanel {
-            position: absolute; bottom: 64px; right: 8px; left: 8px; max-height: 180px; overflow-y: auto;
+            position: absolute; bottom: 100%; right: 0; left: 0; margin-bottom: 8px; max-height: 180px; overflow-y: auto;
             background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 14px;
             box-shadow: 0 10px 30px rgba(0,0,0,.35); z-index: 25;
         }
@@ -661,23 +661,23 @@
     <!-- شاشة التسجيل -->
     <div id="authScreen">
         <h2 id="authTitle">Z-Chat</h2>
-        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">التواصل الفوري</p>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;" data-i18n="auth.subtitle">التطبيق العام </p>
 
         <div id="registerFields">
-            <input type="text" id="nicknameInput" placeholder="اكتب لقبك" maxlength="30">
-            <input type="password" id="passwordInput" placeholder="كلمة السر (4 أحرف على الأقل)">
+            <input type="text" id="nicknameInput" placeholder="اكتب لقبك" maxlength="30" data-i18n-ph="auth.nickname_ph">
+            <input type="password" id="passwordInput" placeholder="كلمة السر (4 أحرف على الأقل)" data-i18n-ph="auth.pass_ph">
             <div id="errorMsg" class="error-msg"></div>
-            <button id="btnEnter">إنشاء حساب جديد</button>
+            <button id="btnEnter" data-i18n="auth.create">إنشاء حساب جديد</button>
         </div>
 
         <div id="loginFields" style="display: none;">
-            <input type="text" id="loginIdInput" placeholder="أدخل الـ Username الخاص بك">
-            <input type="password" id="loginPasswordInput" placeholder="كلمة السر">
-            <button id="btnLogin">تسجيل الدخول</button>
+            <input type="text" id="loginIdInput" placeholder="أدخل الـ Username الخاص بك" data-i18n-ph="auth.login_id_ph">
+            <input type="password" id="loginPasswordInput" placeholder="كلمة السر" data-i18n-ph="auth.pass_short_ph">
+            <button id="btnLogin" data-i18n="auth.login">تسجيل الدخول</button>
         </div>
 
         <div class="auth-switch" id="switchModeBtn" onclick="toggleAuthMode()">
-            لديك حساب قديم؟ <span>تسجيل الدخول بالـ Username</span>
+            <span data-i18n="auth.have_account">لديك حساب قديم؟</span> <span data-i18n="auth.login_with_username">تسجيل الدخول بالـ Username</span>
         </div>
     </div>
 
@@ -687,8 +687,8 @@
             <div id="statusIcon" class="status-icon">✓</div>
             <h3 id="statusTitle" style="margin:0 0 8px 0;"></h3>
             <p id="statusText" style="margin:0 0 14px 0; font-size:14px; color:var(--text-muted); white-space:pre-line; word-break:break-word;"></p>
-            <button id="statusCopyBtn" style="display:none; width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:8px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📋 نسخ الـ Username</button>
-            <button id="statusOkBtn" style="width:100%; background:var(--accent); border:none; padding:10px; color:white; border-radius:8px; font-weight:bold; cursor:pointer;">حسناً</button>
+            <button id="statusCopyBtn" style="display:none; width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:8px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📋 <span data-i18n="chatopt.copy_username">نسخ الـ Username</span></button>
+            <button id="statusOkBtn" style="width:100%; background:var(--accent); border:none; padding:10px; color:white; border-radius:8px; font-weight:bold; cursor:pointer;" data-i18n="common.ok">حسناً</button>
         </div>
     </div>
 
@@ -714,13 +714,14 @@
 
     <!-- نافذة إرسال مرفق -->
     <div id="attachPanel">
-        <div class="ap-item" onclick="pickAttach('file')"><div class="ap-circ" style="background:#6366f1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5"/></svg></div>ملف</div>
-        <div class="ap-item" onclick="pickAttach('camera')"><div class="ap-circ" style="background:#ec4899"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h2l1-2h7l1 2h2A1.5 1.5 0 0 1 20 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><circle cx="12" cy="13" r="3.3"/></svg></div>كاميرا</div>
-        <div class="ap-item" onclick="pickAttach('gallery')"><div class="ap-circ" style="background:#8b5cf6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6" fill="#fff" stroke="none"/><path d="M4 16.5l5-5 4 4 2.5-2.5L20 17"/></svg></div>معرض الصور</div>
-        <div class="ap-item" onclick="pickAttach('canned')"><div class="ap-circ" style="background:#0ea5e9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-3.5-.8L3 20l1-4.5a8.4 8.4 0 0 1-.8-3.5A8.4 8.4 0 0 1 12 3.5a8.4 8.4 0 0 1 9 8z"/></svg></div>ردود جاهزة</div>
-        <div class="ap-item" onclick="pickAttach('poll')"><div class="ap-circ" style="background:#f59e0b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div>استطلاع</div>
-        <div class="ap-item" onclick="pickAttach('capsule')"><div class="ap-circ" style="background:#be123c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></div>كبسولة زمنية</div>
-        <div class="ap-item" onclick="pickAttach('xo')"><div class="ap-circ" style="background:#16a34a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>لعبة XO</div>
+        <div class="ap-item" onclick="pickAttach('file')"><div class="ap-circ" style="background:#6366f1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5"/></svg></div><span data-i18n="attach.file">ملف</span></div>
+        <div class="ap-item" onclick="pickAttach('camera')"><div class="ap-circ" style="background:#ec4899"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h2l1-2h7l1 2h2A1.5 1.5 0 0 1 20 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><circle cx="12" cy="13" r="3.3"/></svg></div><span data-i18n="attach.camera">كاميرا</span></div>
+        <div class="ap-item" onclick="pickAttach('gallery')"><div class="ap-circ" style="background:#8b5cf6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6" fill="#fff" stroke="none"/><path d="M4 16.5l5-5 4 4 2.5-2.5L20 17"/></svg></div><span data-i18n="attach.gallery">معرض الصور</span></div>
+        <div class="ap-item" onclick="pickAttach('canned')"><div class="ap-circ" style="background:#0ea5e9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-3.5-.8L3 20l1-4.5a8.4 8.4 0 0 1-.8-3.5A8.4 8.4 0 0 1 12 3.5a8.4 8.4 0 0 1 9 8z"/></svg></div><span data-i18n="attach.canned">ردود جاهزة</span></div>
+        <div class="ap-item" onclick="pickAttach('poll')"><div class="ap-circ" style="background:#f59e0b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div><span data-i18n="attach.poll">استطلاع</span></div>
+        <div class="ap-item" onclick="pickAttach('capsule')"><div class="ap-circ" style="background:#be123c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></div><span data-i18n="attach.capsule">كبسولة زمنية</span></div>
+        <div class="ap-item" onclick="pickAttach('xo')"><div class="ap-circ" style="background:#16a34a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div><span data-i18n="attach.xo">لعبة XO</span></div>
+        <div class="ap-item" onclick="pickAttach('c4')"><div class="ap-circ" style="background:#2563eb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6" fill="#fff" stroke="none"/><circle cx="16" cy="9" r="1.6" fill="#fff" stroke="none"/><circle cx="12" cy="13" r="1.6" fill="#fff" stroke="none"/><circle cx="8" cy="17" r="1.6" fill="#fff" stroke="none"/></svg></div><span data-i18n="attach.c4">4 في خط</span></div>
     </div>
 
     <div id="cameraModal" class="camera-page">
@@ -746,8 +747,8 @@
                 <span>👁️ عرض مرة واحدة (يُحذف بعد فتحه)</span>
             </label>
             <div style="display:flex; gap:8px; margin-top:10px;">
-                <button id="btnConfirmSendMedia" onclick="confirmSendMedia()" style="flex:1; background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:var(--on-accent); border:none; padding:11px; border-radius:14px; font-weight:bold; cursor:pointer;">إرسال</button>
-                <button onclick="cancelSendMedia()" style="flex:1; background:var(--bg-input); border:1px solid var(--border-color); padding:11px; color:var(--text-main); border-radius:14px; font-weight:bold; cursor:pointer;">إلغاء</button>
+                <button id="btnConfirmSendMedia" onclick="confirmSendMedia()" style="flex:1; background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:var(--on-accent); border:none; padding:11px; border-radius:14px; font-weight:bold; cursor:pointer;"><span data-i18n="common.send">إرسال</span></button>
+                <button onclick="cancelSendMedia()" style="flex:1; background:var(--bg-input); border:1px solid var(--border-color); padding:11px; color:var(--text-main); border-radius:14px; font-weight:bold; cursor:pointer;"><span data-i18n="common.cancel">إلغاء</span></button>
             </div>
         </div>
     </div>
@@ -771,91 +772,100 @@
     <!-- قائمة الخيارات عند الضغط 3 ثواني على الشات الخارجي -->
     <div id="chatOptionsModal" class="modal-overlay">
         <div class="modal-content" style="max-width:280px;">
-            <h3 id="chatOptionsTitle" style="color:var(--accent); margin-top:0; font-size:15px;">خيارات الشات</h3>
-            <button onclick="togglePinChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M12 17v5"/><path d="M8 3h8l-1 7 3 3H6l3-3-1-7z"/></svg>تثبيت / إلغاء التثبيت</button>
-             <button onclick="toggleMuteChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🔕 كتم / إلغاء كتم الإشعارات</button>
-             <button onclick="toggleArchiveChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>أرشفة / إلغاء الأرشفة</button>
-             <button onclick="openDisappearSettings()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>الرسائل تختفي تلقائيًا</button>
-             <button onclick="toggleLockChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل / إلغاء قفل الشات</button>
-             <button onclick="openBubbleColorPicker()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="8" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg>لون فقاعات رسايلك هنا</button>
-             <button onclick="copyPartnerIdFromOptions()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📋 نسخ الـ Username</button>
-            <button onclick="markChatUnreadFromOptions()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>تحديد كغير مقروءة</button>
-            <button onclick="openChatStatsFromOptions()" id="chatStatsBtn" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📊 إحصائيات الدردشة</button>
-            <button onclick="blockUserFromChat()" id="blockChatBtn" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🚫 حظر الشخص</button>
-            <button onclick="clearChatAction()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m-9 4v8m4-8v8m4-8v8"/></svg>مسح الشات (عندي بس)</button>
-            <button onclick="deleteChatExternalConfirmed()" style="width:100%; background:var(--danger); border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>حذف الشات</button>
-            <button onclick="closeModal('chatOptionsModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;">إلغاء</button>
+            <h3 id="chatOptionsTitle" style="color:var(--accent); margin-top:0; font-size:15px;" data-i18n="chat.options_title">خيارات الشات</h3>
+            <button onclick="togglePinChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M12 17v5"/><path d="M8 3h8l-1 7 3 3H6l3-3-1-7z"/></svg><span data-i18n="chatopt.pin">تثبيت / إلغاء التثبيت</span></button>
+             <button onclick="toggleMuteChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🔕 <span data-i18n="chatopt.mute">كتم / إلغاء كتم الإشعارات</span></button>
+             <button onclick="toggleArchiveChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span data-i18n="chatopt.archive">أرشفة / إلغاء الأرشفة</span></button>
+             <button onclick="openDisappearSettings()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg><span data-i18n="chatopt.disappear">الرسائل تختفي تلقائيًا</span></button>
+             <button onclick="toggleLockChat()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="chatopt.lock">قفل / إلغاء قفل الشات</span></button>
+             <button onclick="openBubbleColorPicker()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="8" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg><span data-i18n="chatopt.bubble_color">لون فقاعات رسايلك هنا</span></button>
+             <button onclick="copyPartnerIdFromOptions()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📋 <span data-i18n="chatopt.copy_username">نسخ الـ Username</span></button>
+            <button onclick="markChatUnreadFromOptions()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg><span data-i18n="chatopt.mark_unread">تحديد كغير مقروءة</span></button>
+            <button onclick="openChatStatsFromOptions()" id="chatStatsBtn" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">📊 <span data-i18n="chatopt.chat_stats">إحصائيات الدردشة</span></button>
+            <button onclick="blockUserFromChat()" id="blockChatBtn" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🚫 <span data-i18n="chatopt.block">حظر الشخص</span></button>
+            <button onclick="clearChatAction()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m-9 4v8m4-8v8m4-8v8"/></svg><span data-i18n="chatopt.clear">مسح الشات (عندي بس)</span></button>
+            <button onclick="deleteChatExternalConfirmed()" style="width:100%; background:var(--danger); border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg><span data-i18n="chatopt.delete">حذف الشات</span></button>
+            <button onclick="closeModal('chatOptionsModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;"><span data-i18n="common.cancel">إلغاء</span></button>
         </div>
     </div>
 
     <!-- قائمة الخيارات عند الضغط 3 ثواني على الرسالة -->
     <div id="forwardModal" class="modal-overlay">
         <div class="modal-content" style="max-width:320px; max-height:70vh; display:flex; flex-direction:column;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">إعادة توجيه إلى</h3>
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px;" data-i18n="modal.forward_to">إعادة توجيه إلى</h3>
             <div id="forwardListContainer" style="overflow-y:auto; flex:1;"></div>
-            <button onclick="closeModal('forwardModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-top:10px;">إلغاء</button>
+            <button onclick="closeModal('forwardModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-top:10px;"><span data-i18n="common.cancel">إلغاء</span></button>
         </div>
     </div>
 
     <div id="disappearModal" class="modal-overlay">
         <div class="modal-content" style="max-width:280px;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">⏳ اختفاء الرسائل تلقائيًا</h3>
-            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">الرسائل الجديدة (من بعد التفعيل) هتتمسح لوحدها بعد المدة دي.</div>
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">⏳ <span data-i18n="modal.disappear_title">اختفاء الرسائل تلقائيًا</span></h3>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;" data-i18n="modal.disappear_desc">الرسائل الجديدة (من بعد التفعيل) هتتمسح لوحدها بعد المدة دي.</div>
             <div id="disappearOptions" style="display:flex; flex-direction:column; gap:8px;">
-                <button class="theme-btn" data-ms="0" onclick="setDisappear(0)" style="width:100%; padding:9px;">إيقاف</button>
+                <button class="theme-btn" data-ms="0" onclick="setDisappear(0)" style="width:100%; padding:9px;" data-i18n="modal.disappear_off">إيقاف</button>
                 <button class="theme-btn" data-ms="86400000" onclick="setDisappear(86400000)" style="width:100%; padding:9px;">24 ساعة</button>
                 <button class="theme-btn" data-ms="604800000" onclick="setDisappear(604800000)" style="width:100%; padding:9px;">7 أيام</button>
                 <button class="theme-btn" data-ms="7776000000" onclick="setDisappear(7776000000)" style="width:100%; padding:9px;">90 يوم</button>
             </div>
-            <button onclick="closeModal('disappearModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-top:10px;">إغلاق</button>
+            <button onclick="closeModal('disappearModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-top:10px;"><span data-i18n="common.close">إغلاق</span></button>
         </div>
     </div>
 
     <div id="bubbleColorModal" class="modal-overlay">
         <div class="modal-content" style="max-width:280px;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">🎨 لون فقاعات رسايلك في الشات ده</h3>
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">🎨 <span data-i18n="modal.bubble_color_title">لون فقاعات رسايلك في الشات ده</span></h3>
             <div id="bubbleColorSwatches" style="display:flex; flex-wrap:wrap; gap:10px; margin:10px 0;"></div>
-            <button onclick="closeModal('bubbleColorModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;">تم</button>
+            <button onclick="closeModal('bubbleColorModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;"><span data-i18n="common.done">تم</span></button>
         </div>
     </div>
 
     <div id="appPinModal" class="modal-overlay">
         <div class="modal-content" style="max-width:280px;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">🔒 الشات ده مقفول</h3>
-            <input type="password" id="appPinInput" inputmode="numeric" maxlength="12" placeholder="اكتب الرمز السري" onkeypress="if(event.key==='Enter') submitAppPin()">
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">🔒 <span data-i18n="modal.locked_title">الشات ده مقفول</span></h3>
+            <input type="password" id="appPinInput" inputmode="numeric" maxlength="12" placeholder="اكتب الرمز السري" onkeypress="if(event.key==='Enter') submitAppPin()" data-i18n-ph="modal.pin_ph">
             <div style="display:flex; gap:8px; margin-top:12px;">
-                <button onclick="submitAppPin()" style="flex:2; background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:var(--on-accent); border:none; padding:11px; border-radius:12px; font-weight:bold; cursor:pointer;">فتح</button>
-                <button onclick="cancelAppPin()" style="flex:1; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); padding:11px; border-radius:12px; cursor:pointer;">إلغاء</button>
+                <button onclick="submitAppPin()" style="flex:2; background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:var(--on-accent); border:none; padding:11px; border-radius:12px; font-weight:bold; cursor:pointer;"><span data-i18n="common.open">فتح</span></button>
+                <button onclick="cancelAppPin()" style="flex:1; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); padding:11px; border-radius:12px; cursor:pointer;"><span data-i18n="common.cancel">إلغاء</span></button>
             </div>
         </div>
     </div>
 
     <div id="pollCreateModal" class="modal-overlay">
         <div class="modal-content" style="max-width:340px; max-height:80vh; overflow-y:auto;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:16px;">📊 استطلاع رأي جديد</h3>
-            <input type="text" id="pollQuestionInput" placeholder="اكتب السؤال..." maxlength="200">
+            <h3 style="color:var(--accent); margin-top:0; font-size:16px;">📊 <span data-i18n="modal.poll_title">استطلاع رأي جديد</span></h3>
+            <input type="text" id="pollQuestionInput" placeholder="اكتب السؤال..." maxlength="200" data-i18n-ph="modal.poll_question_ph">
             <div id="pollOptionsBox" style="display:flex; flex-direction:column; gap:6px; margin-top:8px;"></div>
-            <button onclick="addPollOptionField()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:8px; color:var(--text-main); border-radius:8px; margin-top:8px; cursor:pointer;">➕ إضافة خيار</button>
-            <button onclick="publishPoll()" style="width:100%; background:var(--accent); border:none; padding:10px; color:var(--on-accent); border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;">نشر الاستطلاع</button>
-            <button onclick="closeModal('pollCreateModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:8px;">إلغاء</button>
+            <button onclick="addPollOptionField()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:8px; color:var(--text-main); border-radius:8px; margin-top:8px; cursor:pointer;">➕ <span data-i18n="modal.poll_add_option">إضافة خيار</span></button>
+            <button onclick="publishPoll()" style="width:100%; background:var(--accent); border:none; padding:10px; color:var(--on-accent); border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;" data-i18n="modal.poll_publish">نشر الاستطلاع</button>
+            <button onclick="closeModal('pollCreateModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:8px;"><span data-i18n="common.cancel">إلغاء</span></button>
         </div>
     </div>
 
     <div id="capsuleModal" class="modal-overlay">
         <div class="modal-content" style="max-width:340px;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:16px;">⏰ رسالة كبسولة زمنية</h3>
-            <textarea id="capsuleText" placeholder="اكتب رسالتك..." rows="3" maxlength="1000" style="width:100%; box-sizing:border-box;"></textarea>
-            <label style="font-size:12px; color:var(--text-muted); display:block; margin:8px 0 4px;">تتفتح يوم:</label>
+            <h3 style="color:var(--accent); margin-top:0; font-size:16px;">⏰ <span data-i18n="modal.capsule_title">رسالة كبسولة زمنية</span></h3>
+            <textarea id="capsuleText" placeholder="اكتب رسالتك..." rows="3" maxlength="1000" style="width:100%; box-sizing:border-box;" data-i18n-ph="modal.capsule_ph"></textarea>
+            <label style="font-size:12px; color:var(--text-muted); display:block; margin:8px 0 4px;" data-i18n="modal.capsule_unlock_date">تتفتح يوم:</label>
             <input type="datetime-local" id="capsuleDateInput" style="width:100%; box-sizing:border-box;">
-            <button onclick="sendCapsuleMessage()" style="width:100%; background:var(--accent); border:none; padding:10px; color:var(--on-accent); border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;">إرسال</button>
-            <button onclick="closeModal('capsuleModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:8px;">إلغاء</button>
+            <button onclick="sendCapsuleMessage()" style="width:100%; background:var(--accent); border:none; padding:10px; color:var(--on-accent); border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;"><span data-i18n="common.send">إرسال</span></button>
+            <button onclick="closeModal('capsuleModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:8px;"><span data-i18n="common.cancel">إلغاء</span></button>
         </div>
     </div>
 
     <div id="cannedPickerSheet" class="modal-overlay" onclick="if(event.target===this) closeModal('cannedPickerSheet')">
         <div class="modal-content" style="max-width:360px;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">💬 اختار رد جاهز</h3>
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">💬 <span data-i18n="modal.canned_pick_title">اختار رد جاهز</span></h3>
             <div id="cannedPickerListBox"></div>
+        </div>
+    </div>
+
+    <div id="languagePickerModal" class="modal-overlay" onclick="if(event.target===this) closeModal('languagePickerModal')">
+        <div class="modal-content" style="max-width:300px; text-align:center;">
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px;" data-i18n="settings.language">اللغة</h3>
+            <button class="theme-btn lang-opt" data-lang="ar" onclick="setLanguage('ar')" style="width:100%; margin-bottom:8px; padding:12px;">العربية</button>
+            <button class="theme-btn lang-opt" data-lang="en" onclick="setLanguage('en')" style="width:100%; margin-bottom:8px; padding:12px;">English</button>
+            <button onclick="closeModal('languagePickerModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;"><span data-i18n="common.cancel">إلغاء</span></button>
         </div>
     </div>
 
@@ -885,99 +895,104 @@
 
     <!-- صفحة الإعدادات (صفحة كاملة زي واتساب) -->
     <div id="settingsView" class="full-view">
-        <div class="chat-header"><button class="back-btn" onclick="closeSettingsView()">→</button><h3>الإعدادات</h3><span style="width:40px;"></span></div>
+        <div class="chat-header"><button class="back-btn" onclick="closeSettingsView()">→</button><h3 data-i18n="settings.title">الإعدادات</h3><span style="width:40px;"></span></div>
         <div class="tab-scroll">
             <div class="settings-list-row" onclick="openSettingsSub('settingsAccountView')">
                 <span class="msgopt-icon" style="background:#3b82f6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                <div class="settings-list-txt"><b>الحساب والخصوصية</b><small>آخر ظهور، المحظورون</small></div>
+                <div class="settings-list-txt"><b data-i18n="settings.account">الحساب والخصوصية</b><small data-i18n="settings.account_sub">آخر ظهور، المحظورون</small></div>
                 <span class="settings-chevron">‹</span>
             </div>
             <div class="settings-list-row" onclick="openSettingsSub('settingsAppearanceView')">
                 <span class="msgopt-icon" style="background:#a855f7;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1" fill="#fff" stroke="none"/><circle cx="16.5" cy="12" r="1" fill="#fff" stroke="none"/><circle cx="7.5" cy="12" r="1" fill="#fff" stroke="none"/></svg></span>
-                <div class="settings-list-txt"><b>المظهر</b><small>شكل التطبيق، خلفية الشات</small></div>
+                <div class="settings-list-txt"><b data-i18n="settings.appearance">المظهر</b><small data-i18n="settings.appearance_sub">شكل التطبيق، خلفية الشات</small></div>
                 <span class="settings-chevron">‹</span>
             </div>
             <div class="settings-list-row" id="settingsAdminRow" style="display:none;" onclick="openSettingsSub('settingsAdminView')">
                 <span class="msgopt-icon" style="background:#22c55e;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.2l7 3.1v5.3c0 5-3 8.6-7 11.2-4-2.6-7-6.2-7-11.2V5.3z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.7"/></svg></span>
-                <div class="settings-list-txt"><b>إدارة المطور</b><small>منح/سحب التوثيق</small></div>
+                <div class="settings-list-txt"><b data-i18n="settings.admin">إدارة المطور</b><small data-i18n="settings.admin_sub">منح/سحب التوثيق</small></div>
                 <span class="settings-chevron">‹</span>
             </div>
             <div class="settings-list-row" onclick="openStarredMessages()">
                 <span class="msgopt-icon" style="background:#f59e0b;">⭐</span>
-                <div class="settings-list-txt"><b>الرسائل المميزة</b><small>كل رسالة ميزتها في شاتاتك</small></div>
+                <div class="settings-list-txt"><b data-i18n="settings.starred">الرسائل المميزة</b><small data-i18n="settings.starred_sub">كل رسالة ميزتها في شاتاتك</small></div>
                 <span class="settings-chevron">‹</span>
             </div>
             <div class="settings-list-row" onclick="openCannedRepliesView()">
                 <span class="msgopt-icon" style="background:#0ea5e9;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-3.5-.8L3 20l1-4.5a8.4 8.4 0 0 1-.8-3.5A8.4 8.4 0 0 1 12 3.5a8.4 8.4 0 0 1 9 8z"/></svg></span>
-                <div class="settings-list-txt"><b>الردود الجاهزة</b><small>ردود سريعة تضيفها بنفسك</small></div>
+                <div class="settings-list-txt"><b data-i18n="settings.canned">الردود الجاهزة</b><small data-i18n="settings.canned_sub">ردود سريعة تضيفها بنفسك</small></div>
                 <span class="settings-chevron">‹</span>
             </div>
             <div class="settings-list-row" onclick="openSettingsSub('settingsAboutView')">
                 <span class="msgopt-icon" style="background:#64748b;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><circle cx="12" cy="8" r="0.6" fill="#fff" stroke="none"/></svg></span>
-                <div class="settings-list-txt"><b>عن التطبيق</b><small>بلاغ أو اقتراح، الإصدار</small></div>
+                <div class="settings-list-txt"><b data-i18n="settings.about">عن التطبيق</b><small data-i18n="settings.about_sub">بلاغ أو اقتراح، الإصدار</small></div>
+                <span class="settings-chevron">‹</span>
+            </div>
+            <div class="settings-list-row" onclick="openLanguagePicker()">
+                <span class="msgopt-icon" style="background:#14b8a6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <div class="settings-list-txt"><b data-i18n="settings.language">اللغة</b><small id="currentLangLabel">العربية</small></div>
                 <span class="settings-chevron">‹</span>
             </div>
             <div class="settings-list-row" style="margin-top:14px;" onclick="logoutUser()">
                 <span class="msgopt-icon" style="background:var(--danger);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span>
-                <div class="settings-list-txt"><b style="color:var(--danger);">تسجيل الخروج</b></div>
+                <div class="settings-list-txt"><b style="color:var(--danger);" data-i18n="settings.logout">تسجيل الخروج</b></div>
             </div>
         </div>
     </div>
 
     <div id="settingsAccountView" class="full-view">
-        <div class="chat-header"><button class="back-btn" onclick="backToSettingsList()">→</button><h3>الحساب والخصوصية</h3><span style="width:40px;"></span></div>
+        <div class="chat-header"><button class="back-btn" onclick="backToSettingsList()">→</button><h3 data-i18n="settings.account">الحساب والخصوصية</h3><span style="width:40px;"></span></div>
         <div class="tab-scroll">
             <div class="setting-group">
                 <div class="toggle-row">
-                    <span style="font-size:13px; color:var(--text-main); font-weight:bold;">إخفاء آخر ظهور</span>
+                    <span style="font-size:13px; color:var(--text-main); font-weight:bold;" data-i18n="settings.hide_last_seen">إخفاء آخر ظهور</span>
                     <label class="switch"><input type="checkbox" id="hideLastSeenToggle" onchange="toggleHideLastSeen(this.checked)"><span class="slider-switch"></span></label>
                 </div>
-                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">لو فعّلته، محدش هيشوف آخر ظهورك، وانت كمان مش هتشوف آخر ظهور حد تاني.</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;" data-i18n="settings.hide_last_seen_desc">لو فعّلته، محدش هيشوف آخر ظهورك، وانت كمان مش هتشوف آخر ظهور حد تاني.</div>
             </div>
             <div class="setting-group">
-                <label>مين يشوف صورة البروفايل:</label>
+                <label data-i18n="settings.pic_privacy">مين يشوف صورة البروفايل:</label>
                 <div style="display:flex; gap:8px; margin-top:6px;" id="picPrivacyBtns">
-                    <button class="theme-btn" onclick="setPrivacyField('picPrivacy','everyone')" data-v="everyone">👁️ الكل</button>
-                    <button class="theme-btn" onclick="setPrivacyField('picPrivacy','friends')" data-v="friends">👥 الأصدقاء بس</button>
+                    <button class="theme-btn" onclick="setPrivacyField('picPrivacy','everyone')" data-v="everyone">👁️ <span data-i18n="common.everyone">الكل</span></button>
+                    <button class="theme-btn" onclick="setPrivacyField('picPrivacy','friends')" data-v="friends">👥 <span data-i18n="common.friends_only">الأصدقاء بس</span></button>
                 </div>
             </div>
             <div class="setting-group">
-                <label>مين يشوف المعلومات (About):</label>
+                <label data-i18n="settings.about_privacy">مين يشوف المعلومات (About):</label>
                 <div style="display:flex; gap:8px; margin-top:6px;" id="aboutPrivacyBtns">
-                    <button class="theme-btn" onclick="setPrivacyField('aboutPrivacy','everyone')" data-v="everyone">👁️ الكل</button>
-                    <button class="theme-btn" onclick="setPrivacyField('aboutPrivacy','friends')" data-v="friends">👥 الأصدقاء بس</button>
+                    <button class="theme-btn" onclick="setPrivacyField('aboutPrivacy','everyone')" data-v="everyone">👁️ <span data-i18n="common.everyone">الكل</span></button>
+                    <button class="theme-btn" onclick="setPrivacyField('aboutPrivacy','friends')" data-v="friends">👥 <span data-i18n="common.friends_only">الأصدقاء بس</span></button>
                 </div>
             </div>
             <div class="setting-group">
                 <div class="toggle-row">
-                    <span style="font-size:13px; color:var(--text-main); font-weight:bold;">إيصالات القراءة (✓✓)</span>
+                    <span style="font-size:13px; color:var(--text-main); font-weight:bold;" data-i18n="settings.read_receipts">إيصالات القراءة (✓✓)</span>
                     <label class="switch"><input type="checkbox" id="readReceiptsToggle" onchange="toggleReadReceipts(this.checked)"><span class="slider-switch"></span></label>
                 </div>
-                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">لو قفلتها، متبعتش ✓✓ في الخاص ومش هتشوف علامة قراءة التانيين. الجروبات هتفضل شغالة دايمًا.</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;" data-i18n="settings.read_receipts_desc">لو قفلتها، متبعتش ✓✓ في الخاص ومش هتشوف علامة قراءة التانيين. الجروبات هتفضل شغالة دايمًا.</div>
             </div>
             <div class="setting-group">
                 <div class="toggle-row">
-                    <span style="font-size:13px; color:var(--text-main); font-weight:bold;">رمز قفل الشاتات</span>
+                    <span style="font-size:13px; color:var(--text-main); font-weight:bold;" data-i18n="settings.pin_lock">رمز قفل الشاتات</span>
                     <small id="appPinStatus" style="color:var(--text-muted);"></small>
                 </div>
-                <div style="font-size:12px; color:var(--text-muted); margin:4px 0 8px;">رمز سري واحد للتطبيق كله، تقدر تقفل بيه أي شات من خيارات الشات.</div>
+                <div style="font-size:12px; color:var(--text-muted); margin:4px 0 8px;" data-i18n="settings.pin_lock_desc">رمز سري واحد للتطبيق كله، تقدر تقفل بيه أي شات من خيارات الشات.</div>
                 <div style="display:flex; gap:8px;">
-                    <button onclick="setAppPin()" style="flex:1; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--text-main); border-radius:10px; font-weight:bold; cursor:pointer;">تعيين / تغيير الرمز</button>
-                    <button onclick="removeAppPin()" style="flex:1; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--danger); border-radius:10px; font-weight:bold; cursor:pointer;">إلغاء الرمز</button>
+                    <button onclick="setAppPin()" style="flex:1; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--text-main); border-radius:10px; font-weight:bold; cursor:pointer;" data-i18n="settings.set_pin">تعيين / تغيير الرمز</button>
+                    <button onclick="removeAppPin()" style="flex:1; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--danger); border-radius:10px; font-weight:bold; cursor:pointer;" data-i18n="settings.remove_pin">إلغاء الرمز</button>
                 </div>
             </div>
             <div class="setting-group">
-                <button onclick="toggleSettingsBlocked()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--text-main); border-radius:10px; font-weight:bold; cursor:pointer;">🚫 المحظورون</button>
+                <button onclick="toggleSettingsBlocked()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--text-main); border-radius:10px; font-weight:bold; cursor:pointer;">🚫 <span data-i18n="settings.blocked">المحظورون</span></button>
                 <div id="settingsBlockedBox" style="display:none; margin-top:8px;"></div>
             </div>
         </div>
     </div>
 
     <div id="settingsAppearanceView" class="full-view">
-        <div class="chat-header"><button class="back-btn" onclick="backToSettingsList()">→</button><h3>المظهر</h3><span style="width:40px;"></span></div>
+        <div class="chat-header"><button class="back-btn" onclick="backToSettingsList()">→</button><h3 data-i18n="settings.appearance">المظهر</h3><span style="width:40px;"></span></div>
         <div class="tab-scroll">
             <div class="setting-group" onclick="setTimeout(() => document.querySelectorAll('.theme-btn').forEach((b) => b.classList.toggle('on', b.dataset.th === (localStorage.getItem('nexus_theme') || 'purple'))), 0)">
-                <label>شكل التطبيق:</label>
+                <label data-i18n="settings.theme">شكل التطبيق:</label>
                 <div style="display:flex; gap:8px; margin-top:6px;" id="themeBtns">
                     <button class="theme-btn" onclick="setAppTheme('purple')" data-th="purple">🟣 بنفسجي زجاجي</button>
                     <button class="theme-btn" onclick="setAppTheme('gold')" data-th="gold">🟡 ذهبي</button>
@@ -985,14 +1000,14 @@
                 </div>
             </div>
             <div class="setting-group">
-                <label>خلفية الشات:</label>
-                <button onclick="openModal('chatBgModal');" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer;">🎨 تغيير خلفية الشات</button>
+                <label data-i18n="settings.chat_bg">خلفية الشات:</label>
+                <button onclick="openModal('chatBgModal');" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer;">🎨 <span data-i18n="settings.change_chat_bg">تغيير خلفية الشات</span></button>
             </div>
         </div>
     </div>
 
     <div id="settingsAdminView" class="full-view">
-        <div class="chat-header"><button class="back-btn" onclick="backToSettingsList()">→</button><h3>إدارة المطور</h3><span style="width:40px;"></span></div>
+        <div class="chat-header"><button class="back-btn" onclick="backToSettingsList()">→</button><h3 data-i18n="settings.admin">إدارة المطور</h3><span style="width:40px;"></span></div>
         <div class="tab-scroll">
             <div class="setting-group">
                 <label>منح / سحب علامة التوثيق:</label>
@@ -1003,7 +1018,7 @@
                 </div>
             </div>
             <div class="setting-group">
-                <button onclick="openStatsView()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--text-main); border-radius:10px; font-weight:bold; cursor:pointer;">📊 إحصائيات الرسائل</button>
+                <button onclick="openStatsView()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:9px; color:var(--text-main); border-radius:10px; font-weight:bold; cursor:pointer;">📊 <span data-i18n="settings.msg_stats">إحصائيات الرسائل</span></button>
             </div>
         </div>
     </div>
@@ -1032,10 +1047,10 @@
 
     <div id="storyCreateModal" class="modal-overlay">
         <div class="modal-content" style="max-width:280px;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">ستوري جديدة</h3>
-            <button onclick="closeModal('storyCreateModal'); $('storyMediaFile').click();" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🖼️ صورة / فيديو</button>
-            <button onclick="closeModal('storyCreateModal'); openTextStoryEditor();" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🅰️ نص</button>
-            <button onclick="closeModal('storyCreateModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;">إلغاء</button>
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px;" data-i18n="modal.story_new">ستوري جديدة</h3>
+            <button onclick="closeModal('storyCreateModal'); $('storyMediaFile').click();" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🖼️ <span data-i18n="modal.story_photo_video">صورة / فيديو</span></button>
+            <button onclick="closeModal('storyCreateModal'); openTextStoryEditor();" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:10px; color:var(--text-main); border-radius:6px; font-weight:bold; cursor:pointer; margin-bottom:8px;">🅰️ <span data-i18n="modal.story_text">نص</span></button>
+            <button onclick="closeModal('storyCreateModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;"><span data-i18n="common.cancel">إلغاء</span></button>
         </div>
         <input type="file" id="storyMediaFile" accept="image/*,video/*" style="display:none;" onchange="storyPickMedia(this)">
     </div>
@@ -1043,23 +1058,23 @@
     <div id="storyViewersSheet" class="modal-overlay" onclick="if(event.target===this) closeStoryViewersSheet()">
         <div class="modal-content">
             <div style="width:36px; height:4px; background:var(--border-color); border-radius:3px; margin:0 auto 10px;"></div>
-            <h3 style="color:var(--accent); margin-top:0; font-size:15px; text-align:center;">👁️ شاهدوا الاستوري</h3>
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px; text-align:center;">👁️ <span data-i18n="modal.story_viewers">شاهدوا الاستوري</span></h3>
             <div id="storyViewersListBox" style="overflow-y:auto; max-height:50vh;"></div>
         </div>
     </div>
 
     <div id="storyExcludeModal" class="modal-overlay">
         <div class="modal-content" style="max-width:320px; max-height:70vh; display:flex; flex-direction:column;">
-            <h3 style="color:var(--accent); margin-top:0; font-size:15px;">استبعاد من مشاهدة الستوري</h3>
+            <h3 style="color:var(--accent); margin-top:0; font-size:15px;" data-i18n="modal.story_exclude">استبعاد من مشاهدة الستوري</h3>
             <div id="storyExcludeListContainer" style="overflow-y:auto; flex:1;"></div>
-            <button onclick="closeModal('storyExcludeModal'); refreshStoryExcludeCount();" style="width:100%; background:var(--accent); border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-top:10px;">تم</button>
+            <button onclick="closeModal('storyExcludeModal'); refreshStoryExcludeCount();" style="width:100%; background:var(--accent); border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer; margin-top:10px;"><span data-i18n="common.done">تم</span></button>
         </div>
     </div>
 
     <div id="storyTextView" class="full-view" style="flex-direction:column; background:#6d28d9;">
-        <div class="chat-header" style="background:transparent; border:none;"><button class="back-btn" onclick="closeTextStoryEditor()">→</button><h3>ستوري نصية</h3><span style="width:40px;"></span></div>
+        <div class="chat-header" style="background:transparent; border:none;"><button class="back-btn" onclick="closeTextStoryEditor()">→</button><h3 data-i18n="modal.story_text_title">ستوري نصية</h3><span style="width:40px;"></span></div>
         <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:20px;">
-            <textarea id="storyTextInput" maxlength="280" placeholder="اكتب حاجة..." style="width:100%; background:transparent; border:none; outline:none; color:#fff; font-size:24px; font-weight:bold; text-align:center; resize:none;" rows="6"></textarea>
+            <textarea id="storyTextInput" maxlength="280" placeholder="اكتب حاجة..." style="width:100%; background:transparent; border:none; outline:none; color:#fff; font-size:24px; font-weight:bold; text-align:center; resize:none;" rows="6" data-i18n-ph="modal.story_text_ph"></textarea>
         </div>
         <div style="display:flex; gap:8px; padding:10px 14px; overflow-x:auto;" id="storyColorRow"></div>
         <div style="display:flex; gap:8px; padding:0 14px 10px;">
@@ -1134,13 +1149,22 @@
         </div>
     </div>
 
+    <div id="c4GameView" class="full-view">
+        <div class="chat-header"><button class="back-btn" onclick="closeC4Board()">→</button><h3>🔴 4 في خط</h3><span style="width:40px;"></span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; padding:20px 10px;">
+            <div id="c4StatusLine" style="font-size:14px; font-weight:bold; margin-bottom:14px; color:var(--text-main);"></div>
+            <div id="c4BoardGrid" style="display:grid; grid-template-columns:repeat(7,40px); grid-template-rows:repeat(6,40px); gap:4px; background:#1e3a8a; padding:6px; border-radius:10px;"></div>
+            <button onclick="restartC4Game()" id="c4RestartBtn" style="display:none; margin-top:20px; background:var(--accent); color:var(--on-accent); border:none; padding:9px 20px; border-radius:10px; font-weight:bold; cursor:pointer;">لعبة جديدة</button>
+        </div>
+    </div>
+
     <div id="settingsAboutView" class="full-view">
         <div class="chat-header"><button class="back-btn" onclick="backToSettingsList()">→</button><h3>عن التطبيق</h3><span style="width:40px;"></span></div>
         <div class="tab-scroll">
             <div class="setting-group">
                 <label>إرسال بلاغ أو اقتراح:</label>
                 <textarea id="reportText" placeholder="اكتب بلاغك أو اقتراحك هنا..." rows="3" style="resize:none;"></textarea>
-                <button onclick="submitReportOrSuggestion()" style="width:100%; background:var(--accent); border:none; padding:8px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;">إرسال</button>
+                <button onclick="submitReportOrSuggestion()" style="width:100%; background:var(--accent); border:none; padding:8px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;"><span data-i18n="common.send">إرسال</span></button>
             </div>
             <div class="setting-group" style="border:none; text-align:center; color:var(--text-muted); font-size:12px;">Z-Chat V1.19</div>
         </div>
@@ -1155,8 +1179,8 @@
             <input type="text" id="editFieldInput" autocomplete="off" autocapitalize="none" onkeypress="if(event.key==='Enter') saveEditField()">
             <div id="editFieldHint" style="font-size:12px; color:var(--text-muted); min-height:16px;"></div>
             <div style="display:flex; gap:8px; margin-top:12px;">
-                <button onclick="saveEditField()" style="flex:2; background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:var(--on-accent); border:none; padding:11px; border-radius:12px; font-weight:bold; cursor:pointer;">حفظ</button>
-                <button onclick="closeModal('editFieldModal')" style="flex:1; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); padding:11px; border-radius:12px; cursor:pointer;">إلغاء</button>
+                <button onclick="saveEditField()" style="flex:2; background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:var(--on-accent); border:none; padding:11px; border-radius:12px; font-weight:bold; cursor:pointer;"><span data-i18n="common.save">حفظ</span></button>
+                <button onclick="closeModal('editFieldModal')" style="flex:1; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); padding:11px; border-radius:12px; cursor:pointer;"><span data-i18n="common.cancel">إلغاء</span></button>
             </div>
         </div>
     </div>
@@ -1195,67 +1219,67 @@
 
     <!-- صفحة معلومات الجروب (زي واتساب) -->
     <div id="groupInfoView" class="full-view">
-        <div class="chat-header"><button class="back-btn" onclick="closeGroupInfo()">→</button><h3>معلومات الجروب</h3><span style="width:40px;"></span></div>
+        <div class="chat-header"><button class="back-btn" onclick="closeGroupInfo()">→</button><h3 data-i18n="gi.title">معلومات الجروب</h3><span style="width:40px;"></span></div>
         <div class="tab-scroll">
             <div class="gi-top">
                 <div class="pf-avwrap" style="width:120px;"><div class="avatar gi-avatar" id="giAvatar"></div></div>
                 <div class="pf-name" id="giName"></div>
                 <div class="pf-sub" id="giCount"></div>
                 <div class="gi-desc clamp" id="giDesc"></div>
-                <span class="gi-more" id="giMore" style="display:none;" onclick="toggleDescClamp()">قراءة المزيد</span>
+                <span class="gi-more" id="giMore" style="display:none;" onclick="toggleDescClamp()" data-i18n="gi.read_more">قراءة المزيد</span>
             </div>
             <div class="gi-actions">
-                <div class="gi-act" onclick="closeGroupInfo()"><span>💬</span>رسالة</div>
-                <div class="gi-act" onclick="closeGroupInfo(); toggleChatSearch();"><span>🔍</span>بحث</div>
-                <div class="gi-act" id="giAddBtn" style="display:none;" onclick="giShowTab('members'); giToggleAddInline();"><span>➕</span>إضافة</div>
+                <div class="gi-act" onclick="closeGroupInfo()"><span>💬</span><span data-i18n="gi.message">رسالة</span></div>
+                <div class="gi-act" onclick="closeGroupInfo(); toggleChatSearch();"><span>🔍</span><span data-i18n="gi.search">بحث</span></div>
+                <div class="gi-act" id="giAddBtn" style="display:none;" onclick="giShowTab('members'); giToggleAddInline();"><span>➕</span><span data-i18n="gi.add">إضافة</span></div>
             </div>
             <div class="gi-tabs">
-                <div class="gi-tab on" data-t="members" onclick="giShowTab('members')">الأعضاء</div>
-                <div class="gi-tab" data-t="media" onclick="giShowTab('media')">الوسائط</div>
-                <div class="gi-tab" id="giSettingsTab" data-t="settings" style="display:none;" onclick="giShowTab('settings')">الإعدادات</div>
+                <div class="gi-tab on" data-t="members" onclick="giShowTab('members')" data-i18n="gi.members">الأعضاء</div>
+                <div class="gi-tab" data-t="media" onclick="giShowTab('media')" data-i18n="gi.media">الوسائط</div>
+                <div class="gi-tab" id="giSettingsTab" data-t="settings" style="display:none;" onclick="giShowTab('settings')" data-i18n="gi.settings">الإعدادات</div>
             </div>
             <div id="giPane_members">
                 <div id="giAddInline" style="display:none; margin:10px 14px;">
                     <div style="display:flex; gap:6px;">
                         <select id="giAddSelect" style="flex:1; padding:9px; background:var(--bg-input); border:1px solid var(--input-border); color:var(--text-main); border-radius:12px;"></select>
-                        <button class="btn-accept" style="border-radius:12px;" onclick="addSelectedFriendToGroup()">إضافة</button>
+                        <button class="btn-accept" style="border-radius:12px;" onclick="addSelectedFriendToGroup()" data-i18n="gi.add">إضافة</button>
                     </div>
                 </div>
                 <div class="gi-count" id="giMemCount"></div>
                 <div id="giMembersList"></div>
                 <div style="margin:14px; padding-top:10px; border-top:1px solid var(--border-color);">
-                    <label style="display:block; font-size:13px; color:var(--text-muted); font-weight:bold; margin-bottom:6px;">الأعضاء اللي غادروا</label>
+                    <label style="display:block; font-size:13px; color:var(--text-muted); font-weight:bold; margin-bottom:6px;" data-i18n="gi.left_members">الأعضاء اللي غادروا</label>
                     <div id="giLeftLog" style="font-size:12.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:4px; max-height:140px; overflow-y:auto;"></div>
                 </div>
-                <button class="big-btn" style="background:var(--danger); color:#fff; margin:6px 14px 16px;" onclick="leaveGroupAction()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-left:4px;"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8"/><path d="M11 12h9M17 8l4 4-4 4"/></svg> مغادرة الجروب</button>
+                <button class="big-btn" style="background:var(--danger); color:#fff; margin:6px 14px 16px;" onclick="leaveGroupAction()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-left:4px;"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8"/><path d="M11 12h9M17 8l4 4-4 4"/></svg> <span data-i18n="gi.leave">مغادرة الجروب</span></button>
             </div>
             <div id="giPane_media" style="display:none;">
                 <div class="gi-grid" id="giMediaGrid"></div>
             </div>
             <div id="giPane_settings" style="display:none;">
                 <div class="gi-set">
-                    <label class="t">اسم الجروب</label>
+                    <label class="t" data-i18n="gi.group_name">اسم الجروب</label>
                     <input type="text" id="giEditName" maxlength="40">
-                    <label class="t">الوصف</label>
+                    <label class="t" data-i18n="gi.desc">الوصف</label>
                     <textarea id="giEditDesc" rows="2"></textarea>
-                    <label class="t">صورة جديدة</label>
+                    <label class="t" data-i18n="gi.new_image">صورة جديدة</label>
                     <input type="file" id="giEditImage" accept="image/*" style="padding:6px;">
                     <div class="sw-row">
-                        <div><b>قفل الكتابة</b><small>المشرفين فقط يكتبوا</small></div>
+                        <div><b data-i18n="gi.lock_writing">قفل الكتابة</b><small data-i18n="gi.lock_writing_sub">المشرفين فقط يكتبوا</small></div>
                         <label class="sw"><input type="checkbox" id="giLockSwitch"><span></span></label>
                     </div>
                     <div class="sw-row">
-                        <div><b>الأعضاء يضيفوا أشخاص</b><small>بدون الحاجة لمشرف</small></div>
+                        <div><b data-i18n="gi.members_add">الأعضاء يضيفوا أشخاص</b><small data-i18n="gi.members_add_sub">بدون الحاجة لمشرف</small></div>
                         <label class="sw"><input type="checkbox" id="giAllowAddSwitch"><span></span></label>
                     </div>
                     <div class="sw-row">
-                        <div><b>السماح بمنشن الكل</b><small>الأعضاء (مش المشرفين بس) يقدروا يعملوا @الكل</small></div>
+                        <div><b data-i18n="gi.allow_all_mention">السماح بمنشن الكل</b><small data-i18n="gi.allow_all_mention_sub">الأعضاء (مش المشرفين بس) يقدروا يعملوا @الكل</small></div>
                         <label class="sw"><input type="checkbox" id="giAllowAllMentionSwitch"><span></span></label>
                     </div>
-                    <button class="big-btn" onclick="copyGroupInviteLink()" style="background:var(--bg-input); border:1px solid var(--border-color); color:var(--text-main); margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.5 1.5"/><path d="M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1.5-1.5"/></svg>نسخ رابط دعوة</button>
-                    <button class="big-btn" onclick="openGroupStats()" style="background:var(--bg-input); border:1px solid var(--border-color); color:var(--text-main); margin-bottom:8px;">📊 إحصائيات الجروب</button>
-                    <button class="big-btn" onclick="saveGroupInfo()">حفظ التعديلات</button>
-                    <button class="big-btn" style="background:var(--danger); color:#fff; margin-top:8px;" onclick="reportGroupAction()">🚩 الإبلاغ عن الجروب</button>
+                    <button class="big-btn" onclick="copyGroupInviteLink()" style="background:var(--bg-input); border:1px solid var(--border-color); color:var(--text-main); margin-bottom:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-left:4px;"><path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.5 1.5"/><path d="M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1.5-1.5"/></svg><span data-i18n="gi.copy_invite">نسخ رابط دعوة</span></button>
+                    <button class="big-btn" onclick="openGroupStats()" style="background:var(--bg-input); border:1px solid var(--border-color); color:var(--text-main); margin-bottom:8px;">📊 <span data-i18n="gi.group_stats">إحصائيات الجروب</span></button>
+                    <button class="big-btn" onclick="saveGroupInfo()" data-i18n="gi.save_changes">حفظ التعديلات</button>
+                    <button class="big-btn" style="background:var(--danger); color:#fff; margin-top:8px;" onclick="reportGroupAction()">🚩 <span data-i18n="gi.report">الإبلاغ عن الجروب</span></button>
                 </div>
             </div>
         </div>
@@ -1300,7 +1324,7 @@
     <!-- محرر الصور (قبل الإرسال / قبل صورة البروفايل) -->    <!-- محرر الصور (قبل الإرسال / قبل صورة البروفايل) -->
     <div id="editorView">
         <div class="ed-top">
-            <button onclick="edCancel()">إلغاء</button>
+            <button onclick="edCancel()"><span data-i18n="common.cancel">إلغاء</span></button>
             <button class="ed-done" onclick="edDone()">تم ✓</button>
         </div>
         <div class="ed-stage">
@@ -1330,8 +1354,8 @@
             <input type="file" id="stkImageFile" accept="image/*" style="display:none;" onchange="stkPickImage(this)">
             <input type="text" id="stkDescInput" class="cg-in" style="margin:8px 0; width:100%;" placeholder="وصف الملصق (اختياري)" maxlength="60">
             <div style="display:flex; gap:8px; margin-top:10px;">
-                <button class="btn-cancel" style="flex:1;" onclick="closeModal('createStickerModal')">إلغاء</button>
-                <button class="btn-accept" style="flex:1;" onclick="stkCreateConfirm()">حفظ</button>
+                <button class="btn-cancel" style="flex:1;" onclick="closeModal('createStickerModal')"><span data-i18n="common.cancel">إلغاء</span></button>
+                <button class="btn-accept" style="flex:1;" onclick="stkCreateConfirm()"><span data-i18n="common.save">حفظ</span></button>
             </div>
         </div>
     </div>
@@ -1368,7 +1392,7 @@
 
         <div id="notifBanner">🔔 اضغط هنا لتفعيل إشعارات الرسائل</div>
 
-        <div id="pullToRefreshIndicator">🔄 جاري تحديث الواجهة...</div>
+        <div id="pullToRefreshIndicator"> جاري تحديث الواجهة...</div>
 
         <div id="archiveEntryRow" class="chat-item" style="display:none;" onclick="openArchivedView()">
             <div class="avatar" style="background:#475569;">📦</div>
@@ -1409,10 +1433,10 @@
 
         <!-- الشريط السفلي -->
         <div class="bottom-nav-bar" id="bottomNav">
-            <button class="nav-btn active" data-tab="chats" onclick="showTab('chats')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/></svg></span>Chats</button>
-            <button class="nav-btn" data-tab="stories" onclick="showTab('stories')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 2.6"/><circle cx="12" cy="12" r="3.2"/></svg></span>الاستوريات</button>
-            <button class="nav-btn" data-tab="friends" onclick="showTab('friends')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.7-5.3 6-5.3s6 1.9 6 5.3"/><circle cx="17.2" cy="9" r="2.4"/><path d="M17 14.3c2.4 0 4 1.3 4 3.9"/></svg></span>الأصدقاء</button>
-            <button class="nav-btn" data-tab="profile" onclick="showTab('profile')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4 3.6-6.2 8-6.2s8 2.2 8 6.2"/></svg></span>البروفايل</button>
+            <button class="nav-btn active" data-tab="chats" onclick="showTab('chats')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/></svg></span><span data-i18n="nav.chats">Chats</span></button>
+            <button class="nav-btn" data-tab="stories" onclick="showTab('stories')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 2.6"/><circle cx="12" cy="12" r="3.2"/></svg></span><span data-i18n="nav.stories">الاستوريات</span></button>
+            <button class="nav-btn" data-tab="friends" onclick="showTab('friends')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.7-5.3 6-5.3s6 1.9 6 5.3"/><circle cx="17.2" cy="9" r="2.4"/><path d="M17 14.3c2.4 0 4 1.3 4 3.9"/></svg></span><span data-i18n="nav.friends">الأصدقاء</span></button>
+            <button class="nav-btn" data-tab="profile" onclick="showTab('profile')"><span class="ni"><svg class="svgi" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4 3.6-6.2 8-6.2s8 2.2 8 6.2"/></svg></span><span data-i18n="nav.profile">البروفايل</span></button>
         </div>
 
         <button id="fabGroup" onclick="openPicker()" title="إنشاء جروب">+</button>
@@ -1435,14 +1459,14 @@
             <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                 <div class="avatar" id="roomAvatarBox" style="width:32px;height:32px;font-size:13px; cursor:pointer; display:none; margin-left:0;" onclick="tapRoomHeader()"></div>
                 <div style="display:flex; flex-direction:column; min-width:0;">
-                    <h3 id="roomTitleName" style="cursor:pointer; margin:0;" onclick="tapRoomHeader()">غرفة الشات</h3>
+                    <h3 id="roomTitleName" style="cursor:pointer; margin:0;" onclick="tapRoomHeader()" data-i18n="chat.room_default_title">غرفة الشات</h3>
                     <small id="roomPresenceSub" style="display:none; color:var(--text-muted); font-size:11px; font-weight:normal;"></small>
                 </div>
             </div>
             <div class="header-actions" id="roomHeaderActions">
-                <button class="btn-icon" onclick="toggleChatSearch()" style="font-size:18px;" title="بحث في المحادثة">🔍</button>
-                <button class="btn-icon" id="btnRoomBg" onclick="openModal('chatBgModal')" title="خلفية الشات"><svg class="svgi" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.8 1.8 0 0 0 1.4-2.9 1.8 1.8 0 0 1 1.4-2.9H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg></button>
-                <button class="btn-icon" id="btnGroupMenu" onclick="openGroupInfo()" style="font-size:20px; display:none;" title="معلومات الجروب">⋮</button>
+                <button class="btn-icon" onclick="toggleChatSearch()" style="font-size:18px;" title="بحث في المحادثة" data-i18n-title="chat.search">🔍</button>
+                <button class="btn-icon" id="btnRoomBg" onclick="openModal('chatBgModal')" title="خلفية الشات" data-i18n-title="settings.chat_bg"><svg class="svgi" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.8 1.8 0 0 0 1.4-2.9 1.8 1.8 0 0 1 1.4-2.9H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+                <button class="btn-icon" id="btnGroupMenu" onclick="openGroupInfo()" style="font-size:20px; display:none;" title="معلومات الجروب" data-i18n-title="chat.group_info">⋮</button>
             </div>
         </div>
         <div id="pinBar" onclick="jumpToPinnedMsg()">
@@ -1450,7 +1474,7 @@
             <button id="pinBarUnpinBtn" onclick="event.stopPropagation(); unpinMessage();" title="إلغاء التثبيت">✕</button>
         </div>
         <div id="chatSearchBar" style="display:none; padding:8px 15px; background:var(--bg-panel);">
-            <input type="text" id="chatSearchInput" placeholder="ابحث في المحادثة..." oninput="filterChat(this.value)" style="width:100%; margin:0;">
+            <input type="text" id="chatSearchInput" placeholder="ابحث في المحادثة..." oninput="filterChat(this.value)" style="width:100%; margin:0;" data-i18n-ph="chat.search_ph">
         </div>
         <div class="room-messages" id="roomMessagesBox"></div>
         <button id="jumpToLatestBtn" onclick="scrollRoomToLatest()" style="display:none; position:absolute; bottom:72px; left:50%; transform:translateX(-50%); background:var(--accent); color:var(--on-accent); border:none; width:38px; height:38px; border-radius:50%; box-shadow:0 2px 8px rgba(0,0,0,.35); cursor:pointer; z-index:5; align-items:center; justify-content:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1468,19 +1492,18 @@
             <button onclick="clearReply()" title="إلغاء الرد">✕</button>
         </div>
 
-        <div id="roomLockBar">🔒 يمكن للمشرفين فقط الكتابة</div>
-
-        <!-- قائمة المنشن -->
-        <div id="mentionPanel" style="display:none;"></div>
+        <div id="roomLockBar">🔒 <span data-i18n="chat.admins_only">يمكن للمشرفين فقط الكتابة</span></div>
 
         <!-- صندوق إرسال الرسائل مع المرفقات -->
-        <div class="room-input-box" id="roomInputBoxContainer">
+        <div class="room-input-box" id="roomInputBoxContainer" style="position:relative;">
+            <!-- قائمة المنشن -->
+            <div id="mentionPanel" style="display:none;"></div>
             <input type="file" id="mediaFileInput" accept="audio/*,.pdf,.doc,.docx,.txt" style="display:none;" onchange="handleMediaUpload(this)">
             <input type="file" id="galleryInput" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(this)">
             <input type="file" id="cameraFallbackInput" accept="image/*" capture="environment" style="display:none;" onchange="handleMediaUpload(this)">
             <div class="input-pill">
                 <button onclick="toggleEmoji()" class="pill-icon-btn" title="إيموجي وملصقات"><svg class="svgi" width="21" height="21" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8 14c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4"/></svg></button>
-                <input type="text" id="roomMessageInput" placeholder="Message" onkeypress="handleRoomKeyPress(event)">
+                <input type="text" id="roomMessageInput" placeholder="Message" onkeypress="handleRoomKeyPress(event)" data-i18n-ph="chat.msg_ph">
                 <button id="btnToggleAttach" onclick="toggleAttach()" class="pill-icon-btn" title="إرسال مرفق (صورة، فيديو، ملف)"><svg class="svgi" width="21" height="21" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3L18 10a3 3 0 0 0 -4 -4L7.5 12.5a4.5 4.5 0 1 0 6 6"/></svg></button>
             </div>
             <button id="btnMic" onclick="toggleRecord()" title="تسجيل رسالة صوتية"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0H3a9 9 0 0 0 8 8.94V22h2v-2.06A9 9 0 0 0 21 11h-2z"/></svg></button>
@@ -1507,6 +1530,183 @@
         new MutationObserver(function(){ fab.style.display = (dash.style.display==='none' || (window.__curTab && window.__curTab!=='chats')) ? 'none' : 'block'; })
             .observe(dash,{attributes:true,attributeFilter:['style']});
     })();
+</script>
+<script>
+(function () {
+    var DICT = {
+        ar: {
+            'auth.subtitle': 'التواصل الفوري', 'auth.nickname_ph': 'اكتب اسمك المستعار',
+            'auth.pass_ph': 'كلمة المرور (4 أحرف على الأقل)', 'auth.create': 'إنشاء حساب جديد',
+            'auth.login_id_ph': 'أدخل اسم المستخدم الخاص بك', 'auth.pass_short_ph': 'كلمة المرور',
+            'auth.login': 'تسجيل الدخول', 'auth.have_account': 'هل لديك حساب بالفعل؟',
+            'auth.login_with_username': 'تسجيل الدخول باسم المستخدم',
+            'common.ok': 'حسنًا', 'common.cancel': 'إلغاء', 'common.done': 'تم', 'common.send': 'إرسال',
+            'common.close': 'إغلاق', 'common.open': 'فتح', 'common.save': 'حفظ',
+            'common.everyone': 'الكل', 'common.friends_only': 'الأصدقاء فقط',
+            'nav.chats': 'الدردشات', 'nav.stories': 'الاستوريات', 'nav.friends': 'الأصدقاء', 'nav.profile': 'الملف الشخصي',
+            'settings.title': 'الإعدادات', 'settings.account': 'الحساب والخصوصية', 'settings.account_sub': 'آخر ظهور، المحظورون',
+            'settings.appearance': 'المظهر', 'settings.appearance_sub': 'شكل التطبيق، خلفية الدردشة',
+            'settings.admin': 'إدارة المطور', 'settings.admin_sub': 'منح/سحب التوثيق',
+            'settings.starred': 'الرسائل المميزة', 'settings.starred_sub': 'كل رسالة مميزة في دردشاتك',
+            'settings.canned': 'الردود الجاهزة', 'settings.canned_sub': 'ردود سريعة تضيفها بنفسك',
+            'settings.about': 'عن التطبيق', 'settings.about_sub': 'بلاغ أو اقتراح، الإصدار',
+            'settings.language': 'اللغة', 'settings.logout': 'تسجيل الخروج',
+            'settings.hide_last_seen': 'إخفاء آخر ظهور',
+            'settings.hide_last_seen_desc': 'في حال التفعيل، لن يرى أحد آخر ظهورك، ولن ترى أنت أيضًا آخر ظهور الآخرين.',
+            'settings.pic_privacy': 'من يرى صورة الملف الشخصي:', 'settings.about_privacy': 'من يرى المعلومات (About):',
+            'settings.read_receipts': 'إيصالات القراءة (✓✓)',
+            'settings.read_receipts_desc': 'في حال الإيقاف، لن تُرسل ✓✓ في الدردشات الخاصة ولن ترى علامة قراءة الآخرين. تبقى المجموعات تعمل دائمًا.',
+            'settings.pin_lock': 'رمز قفل الدردشات', 'settings.pin_lock_desc': 'رمز سري واحد للتطبيق بالكامل، يمكنك قفل أي دردشة به من خيارات الدردشة.',
+            'settings.set_pin': 'تعيين / تغيير الرمز', 'settings.remove_pin': 'إلغاء الرمز', 'settings.blocked': 'المحظورون',
+            'settings.theme': 'شكل التطبيق:', 'settings.chat_bg': 'خلفية الدردشة:', 'settings.change_chat_bg': 'تغيير خلفية الدردشة',
+            'settings.msg_stats': 'إحصائيات الرسائل',
+            'chat.room_default_title': 'غرفة الدردشة', 'chat.search': 'بحث في المحادثة', 'chat.group_info': 'معلومات المجموعة',
+            'chat.search_ph': 'ابحث في المحادثة...', 'chat.admins_only': 'يمكن للمشرفين فقط الكتابة',
+            'chat.msg_ph': 'اكتب رسالة', 'chat.options_title': 'خيارات الدردشة',
+            'chatopt.pin': 'تثبيت / إلغاء التثبيت', 'chatopt.mute': 'كتم / إلغاء كتم الإشعارات',
+            'chatopt.archive': 'أرشفة / إلغاء الأرشفة', 'chatopt.disappear': 'الرسائل تختفي تلقائيًا',
+            'chatopt.lock': 'قفل / إلغاء قفل الدردشة', 'chatopt.bubble_color': 'لون فقاعات رسائلك هنا',
+            'chatopt.copy_username': 'نسخ اسم المستخدم', 'chatopt.mark_unread': 'تحديد كغير مقروءة',
+            'chatopt.chat_stats': 'إحصائيات الدردشة', 'chatopt.block': 'حظر الشخص',
+            'chatopt.clear': 'مسح الدردشة (لدي فقط)', 'chatopt.delete': 'حذف الدردشة',
+            'modal.forward_to': 'إعادة توجيه إلى', 'modal.disappear_title': 'اختفاء الرسائل تلقائيًا',
+            'modal.disappear_desc': 'الرسائل الجديدة (بعد التفعيل) ستُحذف تلقائيًا بعد هذه المدة.',
+            'modal.disappear_off': 'إيقاف', 'modal.bubble_color_title': 'لون فقاعات رسائلك في هذه الدردشة',
+            'modal.locked_title': 'هذه الدردشة مقفلة', 'modal.pin_ph': 'اكتب الرمز السري',
+            'modal.poll_title': 'استطلاع رأي جديد', 'modal.poll_question_ph': 'اكتب السؤال...',
+            'modal.poll_add_option': 'إضافة خيار', 'modal.poll_publish': 'نشر الاستطلاع',
+            'modal.capsule_title': 'رسالة كبسولة زمنية', 'modal.capsule_ph': 'اكتب رسالتك...',
+            'modal.capsule_unlock_date': 'تُفتح يوم:', 'modal.canned_pick_title': 'اختر ردًا جاهزًا',
+            'modal.story_new': 'ستوري جديدة', 'modal.story_photo_video': 'صورة / فيديو', 'modal.story_text': 'نص',
+            'modal.story_viewers': 'شاهدوا الستوري', 'modal.story_exclude': 'استبعاد من مشاهدة الستوري',
+            'modal.story_text_title': 'ستوري نصية', 'modal.story_text_ph': 'اكتب شيئًا...',
+            'attach.file': 'ملف', 'attach.camera': 'كاميرا', 'attach.gallery': 'معرض الصور',
+            'attach.canned': 'ردود جاهزة', 'attach.poll': 'استطلاع', 'attach.capsule': 'كبسولة زمنية',
+            'attach.xo': 'لعبة XO', 'attach.c4': '4 في خط',
+            'gi.title': 'معلومات المجموعة', 'gi.read_more': 'قراءة المزيد', 'gi.message': 'رسالة', 'gi.search': 'بحث',
+            'gi.add': 'إضافة', 'gi.members': 'الأعضاء', 'gi.media': 'الوسائط', 'gi.settings': 'الإعدادات',
+            'gi.left_members': 'الأعضاء الذين غادروا', 'gi.leave': 'مغادرة المجموعة',
+            'gi.group_name': 'اسم المجموعة', 'gi.desc': 'الوصف', 'gi.new_image': 'صورة جديدة',
+            'gi.lock_writing': 'قفل الكتابة', 'gi.lock_writing_sub': 'المشرفون فقط يكتبون',
+            'gi.members_add': 'الأعضاء يضيفون أشخاصًا', 'gi.members_add_sub': 'دون الحاجة لمشرف',
+            'gi.allow_all_mention': 'السماح بمنشن الكل', 'gi.allow_all_mention_sub': 'الأعضاء (وليس المشرفين فقط) يمكنهم كتابة @الكل',
+            'gi.copy_invite': 'نسخ رابط دعوة', 'gi.group_stats': 'إحصائيات المجموعة',
+            'gi.save_changes': 'حفظ التعديلات', 'gi.report': 'الإبلاغ عن المجموعة',
+            'empty.no_friends_match': 'لا يوجد أصدقاء بهذا الاسم', 'empty.no_friends': 'لا يوجد أصدقاء بعد. اضغط ➕ لإضافة صديق.',
+            'empty.no_starred': 'لا توجد رسائل مميزة.', 'empty.no_archived': 'لا توجد دردشات مؤرشفة.',
+            'empty.no_about': 'لا توجد نبذة', 'profile.about': 'النبذة', 'profile.private': 'خاص',
+            'err.send_invite': 'تعذر إرسال الدعوة.', 'err.accept_game': 'تعذر قبول اللعبة.',
+            'err.someone_else_accepted': 'سبقك شخص آخر في قبول الدعوة.'
+        },
+        en: {
+            'auth.subtitle': 'Instant Messaging', 'auth.nickname_ph': 'Enter your nickname',
+            'auth.pass_ph': 'Password (min. 4 characters)', 'auth.create': 'Create New Account',
+            'auth.login_id_ph': 'Enter your Username', 'auth.pass_short_ph': 'Password',
+            'auth.login': 'Log In', 'auth.have_account': 'Already have an account?',
+            'auth.login_with_username': 'Log in with Username',
+            'common.ok': 'OK', 'common.cancel': 'Cancel', 'common.done': 'Done', 'common.send': 'Send',
+            'common.close': 'Close', 'common.open': 'Open', 'common.save': 'Save',
+            'common.everyone': 'Everyone', 'common.friends_only': 'Friends only',
+            'nav.chats': 'Chats', 'nav.stories': 'Stories', 'nav.friends': 'Friends', 'nav.profile': 'Profile',
+            'settings.title': 'Settings', 'settings.account': 'Account & Privacy', 'settings.account_sub': 'Last seen, blocked users',
+            'settings.appearance': 'Appearance', 'settings.appearance_sub': 'App theme, chat background',
+            'settings.admin': 'Developer Admin', 'settings.admin_sub': 'Grant/revoke verification',
+            'settings.starred': 'Starred Messages', 'settings.starred_sub': 'Every message you starred, across chats',
+            'settings.canned': 'Quick Replies', 'settings.canned_sub': 'Your own quick-reply shortcuts',
+            'settings.about': 'About', 'settings.about_sub': 'Report or suggestion, version',
+            'settings.language': 'Language', 'settings.logout': 'Log Out',
+            'settings.hide_last_seen': 'Hide Last Seen',
+            'settings.hide_last_seen_desc': "If enabled, no one will see your last seen, and you won't see others' either.",
+            'settings.pic_privacy': 'Who can see your profile picture:', 'settings.about_privacy': 'Who can see your About info:',
+            'settings.read_receipts': 'Read Receipts (✓✓)',
+            'settings.read_receipts_desc': "If off, you won't send ✓✓ in private chats and won't see others' read status. Groups always stay on.",
+            'settings.pin_lock': 'Chat Lock PIN', 'settings.pin_lock_desc': 'One secret PIN for the whole app, used to lock any chat from its options.',
+            'settings.set_pin': 'Set / Change PIN', 'settings.remove_pin': 'Remove PIN', 'settings.blocked': 'Blocked Users',
+            'settings.theme': 'App Theme:', 'settings.chat_bg': 'Chat Background:', 'settings.change_chat_bg': 'Change Chat Background',
+            'settings.msg_stats': 'Message Statistics',
+            'chat.room_default_title': 'Chat Room', 'chat.search': 'Search in chat', 'chat.group_info': 'Group Info',
+            'chat.search_ph': 'Search in chat...', 'chat.admins_only': 'Only admins can send messages',
+            'chat.msg_ph': 'Message', 'chat.options_title': 'Chat Options',
+            'chatopt.pin': 'Pin / Unpin', 'chatopt.mute': 'Mute / Unmute Notifications',
+            'chatopt.archive': 'Archive / Unarchive', 'chatopt.disappear': 'Disappearing Messages',
+            'chatopt.lock': 'Lock / Unlock Chat', 'chatopt.bubble_color': 'Your Bubble Color Here',
+            'chatopt.copy_username': 'Copy Username', 'chatopt.mark_unread': 'Mark as Unread',
+            'chatopt.chat_stats': 'Chat Statistics', 'chatopt.block': 'Block User',
+            'chatopt.clear': 'Clear Chat (for me only)', 'chatopt.delete': 'Delete Chat',
+            'modal.forward_to': 'Forward To', 'modal.disappear_title': 'Disappearing Messages',
+            'modal.disappear_desc': 'New messages (after enabling) will auto-delete after this duration.',
+            'modal.disappear_off': 'Off', 'modal.bubble_color_title': 'Your Bubble Color In This Chat',
+            'modal.locked_title': 'This Chat Is Locked', 'modal.pin_ph': 'Enter the PIN',
+            'modal.poll_title': 'New Poll', 'modal.poll_question_ph': 'Type the question...',
+            'modal.poll_add_option': 'Add Option', 'modal.poll_publish': 'Publish Poll',
+            'modal.capsule_title': 'Time Capsule Message', 'modal.capsule_ph': 'Type your message...',
+            'modal.capsule_unlock_date': 'Unlocks on:', 'modal.canned_pick_title': 'Pick a Quick Reply',
+            'modal.story_new': 'New Story', 'modal.story_photo_video': 'Photo / Video', 'modal.story_text': 'Text',
+            'modal.story_viewers': 'Story Viewers', 'modal.story_exclude': 'Exclude From Story',
+            'modal.story_text_title': 'Text Story', 'modal.story_text_ph': 'Type something...',
+            'attach.file': 'File', 'attach.camera': 'Camera', 'attach.gallery': 'Gallery',
+            'attach.canned': 'Quick Replies', 'attach.poll': 'Poll', 'attach.capsule': 'Time Capsule',
+            'attach.xo': 'XO Game', 'attach.c4': 'Connect Four',
+            'gi.title': 'Group Info', 'gi.read_more': 'Read more', 'gi.message': 'Message', 'gi.search': 'Search',
+            'gi.add': 'Add', 'gi.members': 'Members', 'gi.media': 'Media', 'gi.settings': 'Settings',
+            'gi.left_members': 'Members who left', 'gi.leave': 'Leave Group',
+            'gi.group_name': 'Group Name', 'gi.desc': 'Description', 'gi.new_image': 'New Picture',
+            'gi.lock_writing': 'Lock Writing', 'gi.lock_writing_sub': 'Only admins can write',
+            'gi.members_add': 'Members can add people', 'gi.members_add_sub': 'Without needing an admin',
+            'gi.allow_all_mention': 'Allow @all mention', 'gi.allow_all_mention_sub': 'Members (not just admins) can use @all',
+            'gi.copy_invite': 'Copy Invite Link', 'gi.group_stats': 'Group Statistics',
+            'gi.save_changes': 'Save Changes', 'gi.report': 'Report Group',
+            'empty.no_friends_match': 'No friends with this name', 'empty.no_friends': 'No friends yet. Tap ➕ to add one.',
+            'empty.no_starred': 'No starred messages.', 'empty.no_archived': 'No archived chats.',
+            'empty.no_about': 'No bio', 'profile.about': 'About', 'profile.private': 'Private',
+            'err.send_invite': 'Could not send the invite.', 'err.accept_game': 'Could not accept the game.',
+            'err.someone_else_accepted': 'Someone else already accepted the invite.'
+        }
+    };
+    window.NEXUS_DICT = DICT;
+    window.getLang = function () {
+        try { return localStorage.getItem('nexus_lang') || 'ar'; } catch (e) { return 'ar'; }
+    };
+    window.t = function (key) {
+        var lang = window.getLang();
+        return (DICT[lang] && DICT[lang][key]) || (DICT.ar && DICT.ar[key]) || key;
+    };
+    window.applyI18n = function () {
+        var lang = window.getLang();
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            el.textContent = window.t(el.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+            el.setAttribute('placeholder', window.t(el.getAttribute('data-i18n-ph')));
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+            el.setAttribute('title', window.t(el.getAttribute('data-i18n-title')));
+        });
+        var lbl = document.getElementById('currentLangLabel');
+        if (lbl) lbl.textContent = lang === 'en' ? 'English' : 'العربية';
+        document.querySelectorAll('.lang-opt').forEach(function (b) {
+            b.classList.toggle('on', b.dataset.lang === lang);
+        });
+    };
+    window.applyLangDir = function () {
+        var lang = window.getLang();
+        document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'ar');
+        document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+        document.body.classList.toggle('lang-en', lang === 'en');
+    };
+    window.tt = function (ar, en) { return (window.getLang() === 'en') ? en : ar; };
+    window.openLanguagePicker = function () { openModal('languagePickerModal'); };
+    window.setLanguage = function (lang) {
+        try { localStorage.setItem('nexus_lang', lang); } catch (e) {}
+        location.reload();
+    };
+    window.applyLangDir();
+    document.addEventListener('DOMContentLoaded', function () {
+        window.applyLangDir();
+        window.applyI18n();
+    });
+    if (document.readyState !== 'loading') { window.applyLangDir(); window.applyI18n(); }
+})();
 </script>
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -1834,10 +2034,10 @@
             document.body.appendChild(ta);
             ta.select();
             try { document.execCommand('copy'); }
-            catch (e) { notify('فشل النسخ!'); ta.remove(); return; }
+            catch (e) { notify(tt('فشل النسخ!', 'Copy failed!')); ta.remove(); return; }
             ta.remove();
         }
-        notify(`تم نسخ ${label} بنجاح: ${text}`);
+        notify(tt('تم نسخ ' + label + ' بنجاح: ' + text, label + ' copied successfully: ' + text));
     };
 
     window.copyMyId = function () { if (myId) copyToClipboard(myHandle || myId, 'الـ Username الخاص بك'); };
@@ -1854,7 +2054,7 @@
     };
     window.viewMyAvatar = function () {
         if (myAvatar) viewFullScreenImage(myAvatar, true);
-        else notify('ليس لديك صورة بروفايل حالياً!');
+        else notify(tt('ليس لديك صورة بروفايل حالياً!', 'You don\'t have a profile picture right now!'));
     };
 
     let activeRoomAvatarUrl = '';
@@ -1983,7 +2183,7 @@
         $('authScreen').style.display = 'none';
         $('mainDashboard').style.display = 'flex';
         $('userBadge').textContent = savedNickname;
-        $('myUserIdBadge').textContent = `‎@${myHandle || myId} (📋 نسخ)`;
+        $('myUserIdBadge').textContent = `‎@${myHandle || myId} (Copy)`;
         setAvatarContent($('myHeaderAvatar'), myAvatar, firstChar(savedNickname));
         loadChatCache();
         renderMyProfile();
@@ -2052,13 +2252,13 @@
         const indicatorHeight = parseInt(indicatorEl.style.height || '0');
         if (indicatorHeight > 30) {
             indicatorEl.style.height = '40px';
-            indicatorEl.innerText = '🔄 جاري التحديث...';
+            indicatorEl.innerText = 'جاري التحديث...';
             try {
                 await Promise.all([loadRealtimeNotifications(), loadAcceptedChats(), loadGroupsList()]);
             } catch (e) { console.error(e); }
             setTimeout(() => {
                 indicatorEl.style.height = '0px';
-                indicatorEl.innerText = '🔄 جاري تحديث الواجهة...';
+                indicatorEl.innerText = 'جاري تحديث الواجهة...';
             }, 500);
         } else {
             indicatorEl.style.height = '0px';
@@ -2122,7 +2322,7 @@
             await saveChatBg({ type: 'image', value });
         } catch (e) {
             console.error(e);
-            notify('تعذر استخدام هذه الصورة كخلفية.');
+            notify(tt('تعذر استخدام هذه الصورة كخلفية.', 'Couldn\'t use this image as a background.'));
         }
     }
 
@@ -2130,7 +2330,7 @@
         const file = input.files?.[0];
         input.value = '';
         if (!file) return;
-        if (!file.type.startsWith('image/')) return notify('الملف لازم يكون صورة!');
+        if (!file.type.startsWith('image/')) return notify(tt('الملف لازم يكون صورة!', 'The file must be an image!'));
         if (typeof edOpen === 'function') {
             try {
                 edOpen(file, { square: false, onResult: (dataUrl) => {
@@ -2167,11 +2367,11 @@
     // ================= البروفايل والإعدادات (الصفحة الجديدة تحت) =================
     window.submitReportOrSuggestion = async function () {
         const text = $('reportText').value.trim();
-        if (!text) return notify('اكتب نص البلاغ أو الاقتراح أولاً!');
+        if (!text) return notify(tt('اكتب نص البلاغ أو الاقتراح أولاً!', 'Type the report or suggestion text first!'));
         await push(ref(db, `reports_and_suggestions/${OWNER_ID}`), {
             sender: savedNickname, senderId: myId, text, time: new Date().toLocaleTimeString(), timestamp: Date.now()
         });
-        notify('تم إرسال بلاغك أو اقتراحك للإدارة بنجاح!');
+        notify(tt('تم إرسال بلاغك أو اقتراحك بنجاح!', 'Your report or suggestion was sent to the admins successfully!'));
         $('reportText').value = '';
         closeSettingsView();
     };
@@ -2220,7 +2420,7 @@
             .filter((f) => !q || `${nickOf(f.userId, f.nickname)} ${f.nickname} ${f.handle || ''}`.toLowerCase().includes(q))
             .sort((a, b) => nickOf(a.userId, a.nickname).localeCompare(nickOf(b.userId, b.nickname), 'ar'));
         if (!list.length) {
-            container.replaceChildren(h('div', { class: 'no-results' }, q ? 'مفيش أصدقاء بالاسم ده' : 'لا توجد أصدقاء بعد. اضغط ➕ لإضافة صديق.'));
+            container.replaceChildren(h('div', { class: 'no-results' }, q ? t('empty.no_friends_match') : t('empty.no_friends')));
             return;
         }
         container.replaceChildren(...list.map((f) => {
@@ -2289,7 +2489,7 @@
     window.toggleHideLastSeen = async function (checked) {
         myHideLastSeen = !!checked;
         try { await update(ref(db, `users_directory/${myId}`), { hideLastSeen: myHideLastSeen }); }
-        catch (e) { console.error(e); notify('تعذر حفظ الإعداد.'); }
+        catch (e) { console.error(e); notify(tt('تعذر حفظ الإعداد.', 'Couldn\'t save the setting.')); }
     };
 
     window.setPrivacyField = async function (field, val) {
@@ -2298,27 +2498,27 @@
             if (field === 'picPrivacy') myPicPrivacy = val; else myAboutPrivacy = val;
             document.querySelectorAll('#picPrivacyBtns .theme-btn').forEach((b) => b.classList.toggle('on', b.dataset.v === myPicPrivacy));
             document.querySelectorAll('#aboutPrivacyBtns .theme-btn').forEach((b) => b.classList.toggle('on', b.dataset.v === myAboutPrivacy));
-        } catch (e) { console.error(e); notify('تعذر حفظ الإعداد.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر حفظ الإعداد.', 'Couldn\'t save the setting.')); }
     };
 
     window.toggleReadReceipts = async function (checked) {
         myReadReceipts = !!checked;
         try { await update(ref(db, `users_directory/${myId}`), { readReceipts: myReadReceipts }); }
-        catch (e) { console.error(e); notify('تعذر حفظ الإعداد.'); }
+        catch (e) { console.error(e); notify(tt('تعذر حفظ الإعداد.', 'Couldn\'t save the setting.')); }
     };
 
     window.adminSetVerified = async function (val) {
         if (!isOwner()) return;
         const raw = $('adminVerifyTarget').value.trim();
-        if (!raw) return notify('اكتب اسم المستخدم أو المعرّف الأول.');
+        if (!raw) return notify(tt('اكتب اسم المستخدم أو المعرّف الأول.', 'Enter the username or ID first.'));
         try {
             const targetId = await resolveId(raw);
             const snap = await get(ref(db, `users_directory/${targetId}`));
-            if (!snap.exists()) return notify('الحساب غير موجود.');
+            if (!snap.exists()) return notify(tt('الحساب غير موجود.', 'Account not found.'));
             await update(ref(db, `users_directory/${targetId}`), { verified: !!val });
             notify(val ? 'تم منح علامة التوثيق.' : 'تم سحب علامة التوثيق.');
             $('adminVerifyTarget').value = '';
-        } catch (e) { console.error(e); notify('حصل خطأ، حاول تاني.'); }
+        } catch (e) { console.error(e); notify(tt('حصل خطأ، حاول تاني.', 'An error occurred, try again.')); }
     };
 
     window.openStatsView = function () {
@@ -2362,7 +2562,7 @@
     };
 
     window.removeFriend = async function (friendId, name) {
-        if (!confirm(`حذف ${name} من الأصدقاء؟`)) return;
+        if (!confirm(tt('حذف ' + name + ' من الأصدقاء؟', 'Delete ' + name + ' from friends?'))) return;
         await update(ref(db), {
             [`friends/${myId}/${friendId}`]: null,
             [`friends/${friendId}/${myId}`]: null
@@ -2404,7 +2604,7 @@
     }
 
     window.startDirectChat = async function (userId, nickname) {
-        if (!isOwner() && await isChatBlocked(userId)) return notify('لا يمكنك مراسلة هذا الشخص.');
+        if (!isOwner() && await isChatBlocked(userId)) return notify(tt('لا يمكنك مراسلة هذا الشخص.', 'You can\'t message this person.'));
         const chatId = [myId, userId].sort().join('_');
         await touchAcceptedChats(chatId, userId);
         openRoom(chatId, nickname, 'private', userId);
@@ -2478,14 +2678,14 @@
             [`friends/${senderId}/${myId}`]: true,
             [`message_requests/${myId}/${senderId}`]: null
         });
-        notify('تم قبول الطلب وإضافته للأصدقاء!');
+        notify(tt('تم قبول الطلب وإضافته للأصدقاء!', 'Request accepted and added as a friend!'));
         loadRealtimeNotifications();
         loadAcceptedChats();
     };
 
     window.rejectMsgReq = async function (senderId) {
         await remove(ref(db, `message_requests/${myId}/${senderId}`));
-        notify('تم رفض الطلب.');
+        notify(tt('تم رفض الطلب.', 'Request declined.'));
         loadRealtimeNotifications();
     };
 
@@ -2528,10 +2728,10 @@
                 get(ref(db, `friends/${myId}/${targetId}`)),
                 isChatBlocked(targetId)
             ]);
-            if (blocked) return notify('لا يمكن إرسال طلب لهذا المستخدم.');
-            if (friend.exists()) return notify('هذا الشخص موجود بالفعل في أصدقائك.');
+            if (blocked) return notify(tt('لا يمكن إرسال طلب لهذا المستخدم.', 'Can\'t send a request to this user.'));
+            if (friend.exists()) return notify(tt('هذا الشخص موجود بالفعل في أصدقائك.', 'This person is already in your friends.'));
             await set(ref(db, `message_requests/${targetId}/${myId}`), { senderId: myId, senderName: savedNickname });
-            notify('تم إرسال الطلب بنجاح!');
+            notify(tt('تم إرسال الطلب بنجاح!', 'Request sent successfully!'));
             $('searchResultsSection').style.display = 'none';
             $('searchInput').value = '';
             searchQ = '';
@@ -2541,7 +2741,7 @@
             $('addFriendResult').replaceChildren();
         } catch (e) {
             console.error(e);
-            notify('تعذر إرسال الطلب.');
+            notify(tt('تعذر إرسال الطلب.', 'Couldn\'t send the request.'));
         }
     };
 
@@ -2608,20 +2808,20 @@
         const file = input.files?.[0];
         input.value = '';
         if (!file) return;
-        if (!file.type.startsWith('image/')) return notify('الملف لازم يكون صورة!');
+        if (!file.type.startsWith('image/')) return notify(tt('الملف لازم يكون صورة!', 'The file must be an image!'));
         if (typeof edOpen === 'function') {
             try {
                 edOpen(file, { square: true, onResult: (dataUrl) => { if (dataUrl) { cgAvatarDataUrl = dataUrl; $('cgAvBox').replaceChildren(h('img', { src: dataUrl })); } } });
                 return;
             } catch (e) { console.error(e); }
         }
-        resizeImage(file, 256, 0.85).then((du) => { cgAvatarDataUrl = du; $('cgAvBox').replaceChildren(h('img', { src: du })); }).catch(() => notify('تعذر معالجة الصورة.'));
+        resizeImage(file, 256, 0.85).then((du) => { cgAvatarDataUrl = du; $('cgAvBox').replaceChildren(h('img', { src: du })); }).catch(() => notify(tt('تعذر معالجة الصورة.', 'Couldn\'t process the image.')));
     };
 
     window.createGroupAction2 = async function () {
         const name = $('cgNameInput').value.trim();
         const desc = $('cgDescInput').value.trim();
-        if (!name) return notify('أدخل اسم الجروب!');
+        if (!name) return notify(tt('أدخل اسم الجروب!', 'Enter the group name!'));
         try {
             const groupId = 'group_' + Math.random().toString(36).substring(2, 10);
             const now = Date.now();
@@ -2635,13 +2835,13 @@
                 updates[`user_groups/${u.userId}/${groupId}`] = { timestamp: now };
             }
             await update(ref(db), updates);
-            notify('تم إنشاء الجروب بنجاح!');
+            notify(tt('تم إنشاء الجروب بنجاح!', 'Group created successfully!'));
             $('createGroupView').style.display = 'none';
             pkSelected = new Map(); cgAvatarDataUrl = '';
             loadGroupsList();
         } catch (e) {
             console.error(e);
-            notify('تعذر إنشاء الجروب.');
+            notify(tt('تعذر إنشاء الجروب.', 'Couldn\'t create the group.'));
         }
     };
 
@@ -2942,13 +3142,13 @@
             copyToClipboard(activePartnerUserId, 'الـ Username');
             closeModal('chatOptionsModal');
         } else {
-            notify('هذا الشات عبارة عن جروب أو لا يوجد ID مباشر له.');
+            notify(tt('هذا الشات عبارة عن جروب أو لا يوجد ID مباشر له.', 'This chat is a group, or it has no direct ID.'));
         }
     };
 
     window.blockUserFromChat = async function () {
         if (selectedChatType === 'private' && selectedPartnerKey) {
-            if (!confirm('متأكد إنك عايز تحظر الشخص ده؟ (تقدر تلغي الحظر من قائمة الأصدقاء)')) return;
+            if (!confirm(tt('متأكد إنك عايز تحظر الشخص ده؟ (تقدر تلغي الحظر من قائمة الأصدقاء)', 'Are you sure you want to block this person? (you can unblock from the friends list)'))) return;
             await set(ref(db, `blocked_chats/${myId}/${selectedPartnerKey}`), true);
             await remove(ref(db, `accepted_chats/${myId}/${selectedPartnerKey}`));
             closeModal('chatOptionsModal');
@@ -2958,7 +3158,7 @@
 
     window.clearChatAction = function () {
         if (!selectedChatForOptions) return;
-        if (!confirm('هيتمسح كل الرسايل اللي عندك بس في الشات ده (الطرف التاني مش هيتأثر). متأكد؟')) return;
+        if (!confirm(tt('هيتمسح كل الرسايل اللي عندك بس في الشات ده (الطرف التاني مش هيتأثر). متأكد؟', 'All messages will be cleared for you only in this chat (the other side won\'t be affected). Are you sure?'))) return;
         localStorage.setItem('nexus_clearedAt_' + selectedChatForOptions, String(Date.now()));
         if (roomIsOpen(selectedChatForOptions)) {
             roomClearedAt = Date.now();
@@ -2968,11 +3168,11 @@
         if (inbox[selectedChatForOptions]) { inbox[selectedChatForOptions].text = ''; saveChatCache(); }
         closeModal('chatOptionsModal');
         renderChatList();
-        notify('تم مسح الشات عندك.');
+        notify(tt('تم مسح الشات عندك.', 'Chat cleared for you.'));
     };
 
     window.deleteChatExternalConfirmed = async function () {
-        if (!confirm('متأكد إنك عايز تحذف الشات؟')) return;
+        if (!confirm(tt('متأكد إنك عايز تحذف الشات؟', 'Are you sure you want to delete the chat?'))) return;
         if (selectedChatType === 'private' && selectedPartnerKey) {
             await remove(ref(db, `accepted_chats/${myId}/${selectedPartnerKey}`));
         } else if (selectedChatType === 'group' && selectedPartnerKey) {
@@ -3314,6 +3514,8 @@
             bubble.appendChild(renderCapsuleBody(data, msgId, roomId, type));
         } else if (data.type === 'xo_invite' && data.gameId) {
             bubble.appendChild(renderXoInviteBody(data, msgId));
+        } else if (data.type === 'c4_invite' && data.gameId) {
+            bubble.appendChild(renderC4InviteBody(data, msgId));
         } else if (type === 'group' && data.text && /@[^\s@]+/.test(data.text)) {
             appendTextWithMentions(bubble, data.text);
         } else {
@@ -3394,12 +3596,12 @@
         document.body.style.cursor = 'progress';
         try {
             const url = await loadMediaBlobUrl(data.mediaId, data.type);
-            if (!url) return notify('المرفق غير متاح (ربما تم حذفه).');
+            if (!url) return notify(tt('المرفق غير متاح (ربما تم حذفه).', 'Attachment unavailable (it may have been deleted).'));
             if (data.type === 'file') triggerDownload(url, data.fileName);
             else showViewer(data.type, url, data.fileName, false);
         } catch (e) {
             console.error(e);
-            notify('تعذر تحميل المرفق.');
+            notify(tt('تعذر تحميل المرفق.', 'Couldn\'t load the attachment.'));
         } finally {
             document.body.style.cursor = '';
         }
@@ -3415,11 +3617,11 @@
             const snap = await get(ref(db, `chat_media/${data.mediaId}`));
             if (!snap.exists()) {
                 await update(ref(db), { [`${base}/viewed`]: true });
-                return notify('انتهت صلاحية هذا المرفق.');
+                return notify(tt('انتهت صلاحية هذا المرفق.', 'This attachment has expired.'));
             }
             const sv = snap.val();
             const durl = sv.url || sv.data;
-            if (!dataUrlValidFor(data.type, durl)) return notify('المرفق غير صالح.');
+            if (!dataUrlValidFor(data.type, durl)) return notify(tt('المرفق غير صالح.', 'Invalid attachment.'));
             let viewUrl;
             try { viewUrl = URL.createObjectURL(await (await fetch(durl)).blob()); }
             catch (e) { viewUrl = durl; } // لو الـ fetch اترفض نعرض الرابط مباشرة
@@ -3432,7 +3634,7 @@
             showViewer(data.type, viewUrl, data.fileName, true);
         } catch (e) {
             console.error(e);
-            notify('تعذر فتح المرفق.');
+            notify(tt('تعذر فتح المرفق.', 'Couldn\'t open the attachment.'));
         } finally {
             openingOnce.delete(msgId);
             document.body.style.cursor = '';
@@ -3542,7 +3744,7 @@
             if (myStarredIds.has(key)) {
                 await remove(ref(db, `starred_messages/${myId}/${key}`));
                 myStarredIds.delete(key);
-                notify('تم إلغاء تمييز الرسالة');
+                notify(tt('تم إلغاء تمييز الرسالة', 'Message unstarred'));
             } else {
                 const m = roomMsgs.get(msgId);
                 if (!m) return;
@@ -3553,9 +3755,9 @@
                     timestamp: m.timestamp || Date.now(), starredAt: Date.now()
                 });
                 myStarredIds.add(key);
-                notify('تم تمييز الرسالة');
+                notify(tt('تم تمييز الرسالة', 'Message starred'));
             }
-        } catch (e) { console.error(e); notify('تعذر تنفيذ العملية.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر تنفيذ العملية.', 'Couldn\'t complete the action.')); }
     };
     window.openStarredMessages = async function () {
         closeSettingsView();
@@ -3565,7 +3767,7 @@
         try {
             const snap = await get(ref(db, `starred_messages/${myId}`));
             const list = snap.exists() ? Object.values(snap.val()).sort((a, b) => (b.starredAt || 0) - (a.starredAt || 0)) : [];
-            if (!list.length) { box.replaceChildren(h('div', { class: 'no-results' }, 'لا توجد رسائل مميزة.')); return; }
+            if (!list.length) { box.replaceChildren(h('div', { class: 'no-results' }, t('empty.no_starred'))); return; }
             box.replaceChildren(...list.map((s) => {
                 const row = h('div', { class: 'request-card', style: 'cursor:pointer; flex-direction:column; align-items:flex-start; gap:3px;' },
                     h('b', { style: 'font-size:12.5px;' }, s.senderName || ''),
@@ -3597,7 +3799,7 @@
     window.unpinMessage = async function () {
         if (!currentRoomId) return;
         try { await remove(ref(db, `pinned_messages/${currentRoomId}`)); }
-        catch (e) { console.error(e); notify('تعذر إلغاء التثبيت.'); }
+        catch (e) { console.error(e); notify(tt('تعذر إلغاء التثبيت.', 'Couldn\'t unpin.')); }
     };
 
     function setupJumpToLatestBtn() {
@@ -3626,8 +3828,8 @@
                 senderName: m.senderId === myId ? 'أنت' : nickOf(m.senderId, m.sender || ''),
                 timestamp: Date.now()
             });
-            notify('تم تثبيت الرسالة.');
-        } catch (e) { console.error(e); notify('تعذر تثبيت الرسالة.'); }
+            notify(tt('تم تثبيت الرسالة.', 'Message pinned.'));
+        } catch (e) { console.error(e); notify(tt('تعذر تثبيت الرسالة.', 'Couldn\'t pin the message.')); }
     };
 
     // ================= مين شاف الرسالة (جروب فقط) =================
@@ -3727,7 +3929,7 @@
         openEdit({
             title: 'تعديل الرسالة', value: String(m.text || ''), max: 2000, placeholder: 'نص الرسالة',
             onSave: async (v) => {
-                if (!v.trim()) { notify('متقدرش تسيب الرسالة فاضية!'); return false; }
+                if (!v.trim()) { notify(tt('متقدرش تسيب الرسالة فاضية!', 'The message can\'t be empty!')); return false; }
                 try { await update(ref(db, msgPath()), { text: v.trim(), edited: true, editedAt: Date.now() }); }
                 catch (e) { notify('تعذر تعديل الرسالة.', 'warn'); return false; }
                 return true;
@@ -3791,7 +3993,7 @@
     window.openForwardPicker = async function () {
         const m = roomMsgs.get(selectedMsgIdForAction);
         if (!m) return;
-        if (m.viewOnce) { notify('مينفعش تعيد توجيه مرفق لمرة واحدة.'); return; }
+        if (m.viewOnce) { notify(tt('مينفعش تعيد توجيه مرفق لمرة واحدة.', 'You can\'t forward a view-once attachment.')); return; }
         closeModal('msgOptionsModal');
         if (!friendsCache.length) { try { await loadFriendsList(); } catch (e) { console.error(e); } }
         const list = $('forwardListContainer');
@@ -3830,10 +4032,10 @@
             const destPath = c.type === 'group' ? `group_chats/${c.id}` : `private_chats/${c.id}`;
             await push(ref(db, destPath), msg);
             await afterSendBookkeeping(replyPreviewOf(msg), c.id, c.type, c.type === 'private' ? c.partnerId : undefined);
-            notify('تم إعادة التوجيه.');
+            notify(tt('تم إعادة التوجيه.', 'Forwarded.'));
         } catch (e) {
             console.error(e);
-            notify('تعذر إعادة التوجيه.');
+            notify(tt('تعذر إعادة التوجيه.', 'Couldn\'t forward.'));
         }
         closeModal('forwardModal');
     };
@@ -3882,15 +4084,15 @@
 
     window.deleteSelectedMsgs = async function () {
         if (!selectedMsgIds.size) return;
-        if (!confirm(`حذف ${selectedMsgIds.size} رسالة لديك؟`)) return;
+        if (!confirm(tt('حذف ' + selectedMsgIds.size + ' رسالة لديك؟', 'Delete ' + selectedMsgIds.size + ' message(s) for you?'))) return;
         const base = selectModeType === 'group' ? 'group_chats' : 'private_chats';
         const updates = {};
         for (const id of selectedMsgIds) updates[`${base}/${selectModeRoomId}/${id}/deletedFor/${myId}`] = true;
         try {
             await update(ref(db), updates);
             for (const id of selectedMsgIds) { const el = document.getElementById(`msg_${id}`); if (el) el.remove(); }
-            notify('تم الحذف.');
-        } catch (e) { console.error(e); notify('تعذر الحذف.'); }
+            notify(tt('تم الحذف.', 'Deleted.'));
+        } catch (e) { console.error(e); notify(tt('تعذر الحذف.', 'Couldn\'t delete.')); }
         cancelSelectMode();
     };
 
@@ -3934,8 +4136,8 @@
                 await push(ref(db, destPath), msg);
                 await afterSendBookkeeping(replyPreviewOf(msg), c.id, c.type, c.type === 'private' ? c.partnerId : undefined);
             }
-            notify('تم إعادة التوجيه.');
-        } catch (e) { console.error(e); notify('تعذر إعادة التوجيه.'); }
+            notify(tt('تم إعادة التوجيه.', 'Forwarded.'));
+        } catch (e) { console.error(e); notify(tt('تعذر إعادة التوجيه.', 'Couldn\'t forward.')); }
         closeModal('forwardModal');
         cancelSelectMode();
     };
@@ -4061,7 +4263,7 @@
             else { await set(ref(db, `story_mutes/${myId}/${uid}`), true); storyMutedUids.add(uid); }
             notify(muted ? 'تم إلغاء كتم استوريات الشخص' : 'تم كتم استوريات الشخص');
             loadStoriesTray();
-        } catch (e) { console.error(e); notify('تعذر تنفيذ العملية.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر تنفيذ العملية.', 'Couldn\'t complete the action.')); }
     };
 
     function renderStoriesTray() {
@@ -4129,7 +4331,7 @@
     window.proceedToStoryOptions = function (type) {
         if (type === 'text') {
             storyDraftText = $('storyTextInput').value.trim();
-            if (!storyDraftText) return notify('اكتب حاجة الأول!');
+            if (!storyDraftText) return notify(tt('اكتب حاجة الأول!', 'Type something first!'));
             storyDraftType = 'text';
             closeTextStoryEditor();
         }
@@ -4182,11 +4384,11 @@
             if (storyDraftType === 'text') { payload.text = storyDraftText; payload.bgColor = storyDraftBgColor; payload.fontSize = storyDraftFontSize; }
             else payload.url = await uploadToCloudinary(storyDraftBlob, storyDraftType, `story_${Date.now()}`);
             await set(ref(db, `stories/${myId}/${storyId}`), payload);
-            notify('تم نشر الستوري!');
+            notify(tt('تم نشر الستوري!', 'Story published!'));
             closeStoryOptions();
             storyDraftBlob = null; storyDraftText = ''; storyDraftType = null;
             loadStoriesTray();
-        } catch (e) { console.error(e); notify('تعذر نشر الستوري.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر نشر الستوري.', 'Couldn\'t publish the story.')); }
         finally { btn.disabled = false; btn.textContent = 'نشر'; }
     };
 
@@ -4288,8 +4490,8 @@
             await push(ref(db, `private_chats/${chatId}`), msg);
             await afterSendBookkeeping(text, chatId, 'private', uid);
             closeStoryViewer();
-            notify('تم إرسال الرد');
-        } catch (e) { console.error(e); notify('تعذر إرسال الرد.'); }
+            notify(tt('تم إرسال الرد', 'Reply sent'));
+        } catch (e) { console.error(e); notify(tt('تعذر إرسال الرد.', 'Couldn\'t send the reply.')); }
     };
 
     window.openStoryViewersList = async function (s) {
@@ -4315,11 +4517,11 @@
     window.closeStoryViewersSheet = function () { closeModal('storyViewersSheet'); };
 
     window.deleteStory = async function (storyId) {
-        if (!confirm('متأكد عايز تمسح الستوري دي؟')) return;
+        if (!confirm(tt('متأكد عايز تمسح الستوري دي؟', 'Are you sure you want to delete this story?'))) return;
         try {
             await remove(ref(db, `stories/${myId}/${storyId}`));
             closeStoryViewer();
-        } catch (e) { console.error(e); notify('تعذر الحذف.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر الحذف.', 'Couldn\'t delete.')); }
     };
 
     window.loadRoomStatsForDate = async function (dateStr) {
@@ -4373,7 +4575,7 @@
         if (currentRoomType === 'private') {
             const partnerId = activePartnerUserId || partnerFromChatId(currentRoomId);
             if (partnerId && partnerId !== myId && !isOwner() && await isChatBlocked(partnerId)) {
-                notify('لا يمكنك مراسلة هذا الشخص.');
+                notify(tt('لا يمكنك مراسلة هذا الشخص.', 'You can\'t message this person.'));
                 return false;
             }
         }
@@ -4419,7 +4621,7 @@
             console.error(e);
             input.value = text;
             updateSendBtn();
-            notify('تعذر إرسال الرسالة.');
+            notify(tt('تعذر إرسال الرسالة.', 'Couldn\'t send the message.'));
         }
     }
 
@@ -4461,7 +4663,7 @@
         const isGif = file.type === 'image/gif';
         const limit = kind === 'image' ? (isGif ? LIMITS.gif : LIMITS.imageSource) : LIMITS[kind];
         if (file.size > limit) {
-            return notify(`حجم الملف كبير! الحد الأقصى ${fmtSize(limit)}.`);
+            return notify(tt('حجم الملف كبير! الحد الأقصى ' + fmtSize(limit) + '.', 'File is too large! Max size ' + fmtSize(limit) + '.'));
         }
         closeSendMedia();
 
@@ -4600,7 +4802,7 @@
             myHandle = nh;
             $('myUserIdBadge').textContent = `‎@${nh} (📋 نسخ)`;
             renderMyProfile();
-            notify('تم تغيير الـ Username');
+            notify(tt('تم تغيير الـ Username', 'Username changed'));
             return true;
         } catch (e) {
             console.error(e);
@@ -4638,7 +4840,7 @@
                 requestAnimationFrame(() => { edFitCanvas(); edSetTool('crop'); });
             } catch (e) { console.error(e); URL.revokeObjectURL(url); edOnResult(null); }
         };
-        img.onerror = () => { URL.revokeObjectURL(url); notify('تعذر فتح الصورة للتحرير، هيتم إرسالها بدون تعديل.'); edOnResult(null); };
+        img.onerror = () => { URL.revokeObjectURL(url); notify(tt('تعذر فتح الصورة للتحرير، هيتم إرسالها بدون تعديل.', 'Couldn\'t open the image for editing; it will be sent unedited.')); edOnResult(null); };
         img.src = url;
     }
 
@@ -4939,12 +5141,12 @@
     }
 
     window.deleteMySticker = async function (stickerId) {
-        if (!confirm('حذف الملصق ده؟')) return;
+        if (!confirm(tt('حذف الملصق ده؟', 'Delete this sticker?'))) return;
         try {
             await update(ref(db), { [`stickers/${myId}/${stickerId}`]: null, [`all_stickers/${stickerId}`]: null });
             myStickersCache = null;
             renderMyStickersTab();
-        } catch (e) { console.error(e); notify('تعذر حذف الملصق.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر حذف الملصق.', 'Couldn\'t delete the sticker.')); }
     };
 
     async function sendImgSticker(s) {
@@ -4957,7 +5159,7 @@
             clearReply();
             await afterSendBookkeeping('ملصق 🖼️');
             toggleEmoji(false);
-        } catch (e) { console.error(e); notify('تعذر إرسال الملصق.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر إرسال الملصق.', 'Couldn\'t send the sticker.')); }
     }
 
     let stkPendingDataUrl = '';
@@ -4965,24 +5167,24 @@
         const file = input.files?.[0];
         input.value = '';
         if (!file) return;
-        if (!file.type.startsWith('image/')) return notify('الملف لازم يكون صورة!');
+        if (!file.type.startsWith('image/')) return notify(tt('الملف لازم يكون صورة!', 'The file must be an image!'));
         if (typeof edOpen === 'function') {
             try {
                 edOpen(file, {
                     square: true, onResult: (dataUrl) => {
                         const go = (du) => { stkPendingDataUrl = du; $('stkAvBox').replaceChildren(h('img', { src: du })); openModal('createStickerModal'); };
                         if (dataUrl) go(dataUrl);
-                        else resizeImage(file, 300, 0.85).then(go).catch(() => notify('تعذر معالجة الصورة.'));
+                        else resizeImage(file, 300, 0.85).then(go).catch(() => notify(tt('تعذر معالجة الصورة.', 'Couldn\'t process the image.')));
                     }
                 });
                 return;
             } catch (e) { console.error(e); }
         }
-        resizeImage(file, 300, 0.85).then((du) => { stkPendingDataUrl = du; $('stkAvBox').replaceChildren(h('img', { src: du })); openModal('createStickerModal'); }).catch(() => notify('تعذر معالجة الصورة.'));
+        resizeImage(file, 300, 0.85).then((du) => { stkPendingDataUrl = du; $('stkAvBox').replaceChildren(h('img', { src: du })); openModal('createStickerModal'); }).catch(() => notify(tt('تعذر معالجة الصورة.', 'Couldn\'t process the image.')));
     };
 
     window.stkCreateConfirm = async function () {
-        if (!stkPendingDataUrl) return notify('اختر صورة للملصق أولاً!');
+        if (!stkPendingDataUrl) return notify(tt('اختر صورة للملصق أولاً!', 'Choose an image for the sticker first!'));
         try {
             const blob = await (await fetch(stkPendingDataUrl)).blob();
             const url = await uploadToCloudinary(blob, 'image', `sticker_${Date.now()}.jpg`);
@@ -4996,9 +5198,9 @@
             stkPendingDataUrl = ''; $('stkDescInput').value = ''; $('stkAvBox').replaceChildren(); $('stkAvBox').textContent = '📷';
             closeModal('createStickerModal');
             myStickersCache = null;
-            notify('تم إنشاء الملصق!');
+            notify(tt('تم إنشاء الملصق!', 'Sticker created!'));
             emojiTab = MY_STK_TAB; renderEmojiPanel();
-        } catch (e) { console.error(e); notify('تعذر إنشاء الملصق.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر إنشاء الملصق.', 'Couldn\'t create the sticker.')); }
     };
 
     window.openStickerCard = function (data) {
@@ -5018,11 +5220,11 @@
         try {
             window.__favSet = window.__favSet || new Set();
             const on = window.__favSet.has(stickerId);
-            if (on) { await remove(ref(db, `sticker_favs/${myId}/${stickerId}`)); window.__favSet.delete(stickerId); notify('تمت إزالته من المفضلة'); }
-            else { await set(ref(db, `sticker_favs/${myId}/${stickerId}`), true); window.__favSet.add(stickerId); notify('تمت الإضافة للمفضلة ⭐'); }
+            if (on) { await remove(ref(db, `sticker_favs/${myId}/${stickerId}`)); window.__favSet.delete(stickerId); notify(tt('تمت إزالته من المفضلة', 'Removed from favorites')); }
+            else { await set(ref(db, `sticker_favs/${myId}/${stickerId}`), true); window.__favSet.add(stickerId); notify(tt('تمت الإضافة للمفضلة ⭐', 'Added to favorites ⭐')); }
             favStickersCache = null;
             closeModal('mediaViewerModal');
-        } catch (e) { console.error(e); notify('تعذر تحديث المفضلة.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر تحديث المفضلة.', 'Couldn\'t update favorites.')); }
     };
 
     async function loadFavSetOnce() {
@@ -5071,7 +5273,7 @@
             clearReply();
             await afterSendBookkeeping('ملصق ' + s);
             toggleEmoji(false);
-        } catch (e) { console.error(e); notify('تعذر إرسال الملصق.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر إرسال الملصق.', 'Couldn\'t send the sticker.')); }
     }
 
     window.toggleAttach = function () {
@@ -5090,15 +5292,16 @@
             if (kind === 'file') { $('mediaFileInput').click(); return; }
             if (kind === 'audio') {
                 if (typeof toggleRecord === 'function') toggleRecord();
-                else notify('تسجيل الصوت غير متاح دلوقتي.');
+                else notify(tt('تسجيل الصوت غير متاح دلوقتي.', 'Voice recording isn\'t available right now.'));
                 return;
             }
             if (kind === 'sticker') { toggleEmoji(true); setTimeout(() => { try { emojiTab = MY_STK_TAB; renderEmojiPanel(); } catch (e) { console.error(e); } }, 50); return; }
             if (kind === 'canned') { openCannedReplyPicker(); return; }
-            if (kind === 'poll') { if (currentRoomType !== 'group') { notify('الاستطلاعات متاحة في الجروبات بس.'); return; } openPollCreator(); return; }
+            if (kind === 'poll') { if (currentRoomType !== 'group') { notify(tt('الاستطلاعات متاحة في الجروبات بس.', 'Polls are only available in groups.')); return; } openPollCreator(); return; }
             if (kind === 'capsule') { openCapsuleComposer(); return; }
             if (kind === 'xo') { sendXoInvite(); return; }
-        } catch (e) { console.error(e); notify('تعذر فتح هذا الخيار.'); }
+            if (kind === 'c4') { sendC4Invite(); return; }
+        } catch (e) { console.error(e); notify(tt('تعذر فتح هذا الخيار.', 'Couldn\'t open this option.')); }
     };
 
     // ================= تثبيت وكتم الشاتات (محفوظة على الجهاز) =================
@@ -5132,7 +5335,7 @@
         const id = selectedChatForOptions;
         if (id && !lsList('nexus_pins').includes(id) && lsList('nexus_pins').length >= 3) {
             closeModal('chatOptionsModal');
-            return notify('أقصى حد 3 شاتات مثبتة، شيل واحد الأول.');
+            return notify(tt('أقصى حد 3 شاتات مثبتة، شيل واحد الأول.', 'Maximum of 3 pinned chats; unpin one first.'));
         }
         toggleInList('nexus_pins');
     };
@@ -5157,7 +5360,7 @@
     function renderArchivedList() {
         const box = $('archivedListContainer');
         const list = [...privCache, ...grpCache].filter((c) => !c.saved && isArchived(c.id));
-        if (!list.length) { box.replaceChildren(h('div', { class: 'no-results' }, 'لا توجد شاتات مؤرشفة.')); return; }
+        if (!list.length) { box.replaceChildren(h('div', { class: 'no-results' }, t('empty.no_archived'))); return; }
         box.replaceChildren(...list.map((c) => {
             const item = buildChatItem(c.type === 'group'
                 ? { avatarUrl: c.avatar, fallback: '👥', name: shownName(c), sub: c.desc || 'جروب تفاعلي', bg: '#1f2c34' }
@@ -5174,7 +5377,7 @@
     const isChatLocked = (id) => lsList('nexus_locked_chats').includes(id);
     window.toggleLockChat = function () {
         const pinHash = localStorage.getItem(`nexus_app_pin_${myId}`);
-        if (!pinHash) { closeModal('chatOptionsModal'); notify('لازم تحدد رمز قفل من الإعدادات الأول (الحساب والخصوصية).'); return; }
+        if (!pinHash) { closeModal('chatOptionsModal'); notify(tt('لازم تحدد رمز قفل من الإعدادات الأول (الحساب والخصوصية).', 'You must set a lock PIN from Settings first (Account & Privacy).')); return; }
         toggleInList('nexus_locked_chats');
     };
     let pinPromptResolve = null;
@@ -5192,8 +5395,8 @@
         try {
             const hash = await hashPassword(val, myId);
             if (hash === stored) { closeModal('appPinModal'); if (pinPromptResolve) { pinPromptResolve(true); pinPromptResolve = null; } }
-            else notify('الرمز غلط!');
-        } catch (e) { console.error(e); notify('حصل خطأ، جرب تاني.'); }
+            else notify(tt('الرمز غلط!', 'Wrong PIN!'));
+        } catch (e) { console.error(e); notify(tt('حصل خطأ، جرب تاني.', 'An error occurred, try again.')); }
     };
     window.cancelAppPin = function () { closeModal('appPinModal'); if (pinPromptResolve) { pinPromptResolve(false); pinPromptResolve = null; } };
     window.setAppPin = function () {
@@ -5201,18 +5404,18 @@
             title: 'رمز قفل الشاتات', type: 'password', value: '', max: 12, placeholder: '4 أرقام أو أكتر',
             hint: 'هيتطلب منك لما تفتح أي شات قفلته.',
             onSave: async (v) => {
-                if (!v || v.length < 4) { notify('الرمز لازم يكون 4 أرقام على الأقل!'); return false; }
+                if (!v || v.length < 4) { notify(tt('الرمز لازم يكون 4 أرقام على الأقل!', 'The PIN must be at least 4 digits!')); return false; }
                 try { localStorage.setItem(`nexus_app_pin_${myId}`, await hashPassword(v, myId)); }
-                catch (e) { notify('تعذر حفظ الرمز.'); return false; }
+                catch (e) { notify(tt('تعذر حفظ الرمز.', 'Couldn\'t save the PIN.')); return false; }
                 refreshAppPinStatus();
-                notify('تم تعيين رمز القفل');
+                notify(tt('تم تعيين رمز القفل', 'PIN set'));
             }
         });
     };
     window.removeAppPin = function () {
         try { localStorage.removeItem(`nexus_app_pin_${myId}`); localStorage.removeItem('nexus_locked_chats'); } catch (e) {}
         refreshAppPinStatus();
-        notify('تم إلغاء رمز القفل وفتح كل الشاتات المقفولة');
+        notify(tt('تم إلغاء رمز القفل وفتح كل الشاتات المقفولة', 'PIN removed and all locked chats unlocked'));
     };
     function refreshAppPinStatus() {
         const el = $('appPinStatus');
@@ -5266,7 +5469,7 @@
             try {
                 const memSnap = await get(ref(db, `group_members/${roomId}/${myId}`));
                 const role = memSnap.exists() ? memSnap.val().role : null;
-                if (!(role === 'admin' || role === 'supervisor' || isOwner())) { notify('المشرفين بس يقدروا يغيروا إعداد الاختفاء التلقائي.'); return; }
+                if (!(role === 'admin' || role === 'supervisor' || isOwner())) { notify(tt('المشرفين بس يقدروا يغيروا إعداد الاختفاء التلقائي.', 'Only admins can change the disappearing-messages setting.')); return; }
             } catch (e) { console.error(e); }
         }
         disappearTargetRoom = roomId;
@@ -5281,7 +5484,7 @@
             await set(ref(db, `chat_meta/${disappearTargetRoom}/disappearMs`), ms || null);
             if (disappearTargetRoom === currentRoomId) roomDisappearMs = ms;
             notify(ms ? 'الرسائل الجديدة هتختفي تلقائيًا من دلوقتي' : 'تم إيقاف الاختفاء التلقائي');
-        } catch (e) { console.error(e); notify('تعذر الحفظ.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر الحفظ.', 'Couldn\'t save.')); }
         closeModal('disappearModal');
     };
     const scheduledExpiries = new Set();
@@ -5341,7 +5544,7 @@
     // ================= استطلاعات الرأي =================
     function addPollOptionField(value) {
         const box = $('pollOptionsBox');
-        if (box.children.length >= 6) { notify('أقصى حد 6 خيارات!'); return; }
+        if (box.children.length >= 6) { notify(tt('أقصى حد 6 خيارات!', 'Maximum of 6 options!')); return; }
         box.appendChild(h('input', { type: 'text', placeholder: `خيار ${box.children.length + 1}`, maxlength: '100', value: value || '' }));
     }
     window.addPollOptionField = addPollOptionField;
@@ -5354,14 +5557,14 @@
     window.publishPoll = async function () {
         const q = $('pollQuestionInput').value.trim();
         const opts = [...$('pollOptionsBox').querySelectorAll('input')].map((i) => i.value.trim()).filter(Boolean);
-        if (!q) return notify('اكتب السؤال الأول!');
-        if (opts.length < 2) return notify('لازم خيارين على الأقل!');
+        if (!q) return notify(tt('اكتب السؤال الأول!', 'Type the question first!'));
+        if (opts.length < 2) return notify(tt('لازم خيارين على الأقل!', 'At least two options are required!'));
         try {
             const msg = { type: 'poll', text: `📊 ${q}`, poll: { question: q, options: opts, votes: {} }, sender: savedNickname, senderId: myId, timestamp: Date.now() };
             await push(ref(db, activeChatPath), msg);
             await afterSendBookkeeping(`📊 ${q}`, currentRoomId, currentRoomType, undefined, []);
             closeModal('pollCreateModal');
-        } catch (e) { console.error(e); notify('تعذر نشر الاستطلاع.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر نشر الاستطلاع.', 'Couldn\'t publish the poll.')); }
     };
     function renderPollBody(poll, msgId, roomId, type) {
         const box = h('div', { class: 'poll-box' });
@@ -5400,16 +5603,16 @@
     window.sendCapsuleMessage = async function () {
         const text = $('capsuleText').value.trim();
         const dateVal = $('capsuleDateInput').value;
-        if (!text) return notify('اكتب الرسالة الأول!');
-        if (!dateVal) return notify('حدد ميعاد الفتح!');
+        if (!text) return notify(tt('اكتب الرسالة الأول!', 'Type the message first!'));
+        if (!dateVal) return notify(tt('حدد ميعاد الفتح!', 'Set the unlock date!'));
         const unlockAt = new Date(dateVal).getTime();
-        if (!unlockAt || unlockAt <= Date.now()) return notify('لازم الميعاد يكون في المستقبل!');
+        if (!unlockAt || unlockAt <= Date.now()) return notify(tt('لازم الميعاد يكون في المستقبل!', 'The date must be in the future!'));
         try {
             const msg = { text: '🔒 رسالة كبسولة زمنية', sender: savedNickname, senderId: myId, type: 'capsule', capsuleText: text, unlockAt, timestamp: Date.now() };
             await push(ref(db, activeChatPath), msg);
             await afterSendBookkeeping('⏰ رسالة كبسولة زمنية', currentRoomId, currentRoomType, undefined, []);
             closeModal('capsuleModal');
-        } catch (e) { console.error(e); notify('تعذر إرسال الرسالة.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر إرسال الرسالة.', 'Couldn\'t send the message.')); }
     };
     const scheduledCapsules = new Set();
     function scheduleCapsuleReveal(msgId, roomId, type, unlockAt) {
@@ -5438,20 +5641,30 @@
 
     // ================= لعبة XO =================
     window.sendXoInvite = async function () {
-        if (currentRoomType !== 'private') return notify('لعبة XO متاحة في الشات الخاص بس.');
         try {
+            const isGroup = currentRoomType === 'group';
             const gameId = push(ref(db, 'xo_games')).key;
             await set(ref(db, `xo_games/${gameId}`), {
-                players: { x: myId, o: activePartnerUserId }, board: Array(9).fill(''), turn: myId, status: 'pending', winner: null, createdAt: Date.now()
+                players: { x: myId, o: isGroup ? null : activePartnerUserId }, board: Array(9).fill(''), turn: myId, status: 'pending', winner: null, createdAt: Date.now(), roomType: currentRoomType
             });
             const msg = { type: 'xo_invite', gameId, sender: savedNickname, senderId: myId, text: '🎮 دعوة للعب XO', timestamp: Date.now() };
             await push(ref(db, activeChatPath), msg);
             await afterSendBookkeeping('🎮 دعوة للعب XO', currentRoomId, currentRoomType, activePartnerUserId, []);
-        } catch (e) { console.error(e); notify('تعذر إرسال الدعوة.'); }
+        } catch (e) { console.error(e); notify(t('err.send_invite')); }
     };
     window.acceptXoGame = async function (gameId) {
-        try { await update(ref(db, `xo_games/${gameId}`), { status: 'active' }); openXoBoard(gameId); }
-        catch (e) { console.error(e); notify('تعذر قبول اللعبة.'); }
+        try {
+            const snap = await get(ref(db, `xo_games/${gameId}`));
+            const g = snap.val();
+            if (!g) return;
+            if (g.players.o && g.players.o !== myId) { openXoBoard(gameId); return; }
+            if (!g.players.o) {
+                const res = await runTransaction(ref(db, `xo_games/${gameId}/players/o`), (cur) => (cur ? undefined : myId));
+                if (!res.committed || res.snapshot.val() !== myId) { notify(t('err.someone_else_accepted')); return; }
+            }
+            await update(ref(db, `xo_games/${gameId}`), { status: 'active' });
+            openXoBoard(gameId);
+        } catch (e) { console.error(e); notify(t('err.accept_game')); }
     };
     function renderXoInviteBody(data, msgId) {
         const box = h('div', {});
@@ -5462,13 +5675,14 @@
             const g = snap.val();
             btnRow.replaceChildren();
             if (!g) { btnRow.append('انتهت اللعبة دي.'); return; }
+            const amPlayer = g.players.x === myId || g.players.o === myId;
             if (g.status === 'pending') {
-                if (data.senderId === myId) btnRow.append(h('i', { style: 'font-size:12px; color:var(--text-muted);' }, 'في انتظار الطرف التاني...'));
+                if (data.senderId === myId) btnRow.append(h('i', { style: 'font-size:12px; color:var(--text-muted);' }, 'في انتظار حد يقبل اللعب...'));
                 else btnRow.append(h('button', { onclick: () => acceptXoGame(data.gameId), style: 'background:var(--accent); color:var(--on-accent); border:none; padding:7px 14px; border-radius:8px; font-weight:bold; cursor:pointer;' }, 'قبول اللعب'));
             } else if (g.status === 'active') {
-                btnRow.append(h('button', { onclick: () => openXoBoard(data.gameId), style: 'background:var(--accent); color:var(--on-accent); border:none; padding:7px 14px; border-radius:8px; font-weight:bold; cursor:pointer;' }, 'فتح اللعبة'));
+                btnRow.append(h('button', { onclick: () => openXoBoard(data.gameId), style: 'background:var(--accent); color:var(--on-accent); border:none; padding:7px 14px; border-radius:8px; font-weight:bold; cursor:pointer;' }, amPlayer ? 'فتح اللعبة' : 'اتفرج على اللعبة'));
             } else if (g.status === 'finished') {
-                const label = g.winner === 'draw' ? 'تعادل!' : (g.winner === myId ? 'فزت! 🏆' : 'خسرت 😅');
+                const label = g.winner === 'draw' ? 'تعادل!' : (!amPlayer ? 'انتهت اللعبة' : (g.winner === myId ? 'فزت! 🏆' : 'خسرت 😅'));
                 btnRow.append(h('button', { onclick: () => openXoBoard(data.gameId), style: 'background:var(--bg-input); border:1px solid var(--border-color); color:var(--text-main); padding:7px 14px; border-radius:8px; cursor:pointer;' }, `${label} - عرض اللوحة`));
             }
         });
@@ -5531,6 +5745,127 @@
         } catch (e) { console.error(e); }
     };
 
+    // ================= لعبة 4 في خط (Connect Four) =================
+    const C4_COLS = 7, C4_ROWS = 6;
+    window.sendC4Invite = async function () {
+        try {
+            const isGroup = currentRoomType === 'group';
+            const gameId = push(ref(db, 'c4_games')).key;
+            await set(ref(db, `c4_games/${gameId}`), {
+                players: { r: myId, y: isGroup ? null : activePartnerUserId }, board: Array(C4_COLS * C4_ROWS).fill(''), turn: myId, status: 'pending', winner: null, createdAt: Date.now(), roomType: currentRoomType
+            });
+            const msg = { type: 'c4_invite', gameId, sender: savedNickname, senderId: myId, text: '🔴 دعوة للعب 4 في خط', timestamp: Date.now() };
+            await push(ref(db, activeChatPath), msg);
+            await afterSendBookkeeping('🔴 دعوة للعب 4 في خط', currentRoomId, currentRoomType, activePartnerUserId, []);
+        } catch (e) { console.error(e); notify(t('err.send_invite')); }
+    };
+    window.acceptC4Game = async function (gameId) {
+        try {
+            const snap = await get(ref(db, `c4_games/${gameId}`));
+            const g = snap.val();
+            if (!g) return;
+            if (g.players.y && g.players.y !== myId) { openC4Board(gameId); return; }
+            if (!g.players.y) {
+                const res = await runTransaction(ref(db, `c4_games/${gameId}/players/y`), (cur) => (cur ? undefined : myId));
+                if (!res.committed || res.snapshot.val() !== myId) { notify(t('err.someone_else_accepted')); return; }
+            }
+            await update(ref(db, `c4_games/${gameId}`), { status: 'active' });
+            openC4Board(gameId);
+        } catch (e) { console.error(e); notify(t('err.accept_game')); }
+    };
+    function renderC4InviteBody(data, msgId) {
+        const box = h('div', {});
+        const btnRow = h('div', { style: 'margin-top:6px;' });
+        box.append('🔴 دعوة للعب 4 في خط', btnRow);
+        const unsub = onValue(ref(db, `c4_games/${data.gameId}`), (snap) => {
+            if (!document.getElementById(`msg_${msgId}`)) { unsub(); return; }
+            const g = snap.val();
+            btnRow.replaceChildren();
+            if (!g) { btnRow.append('انتهت اللعبة دي.'); return; }
+            const amPlayer = g.players.r === myId || g.players.y === myId;
+            if (g.status === 'pending') {
+                if (data.senderId === myId) btnRow.append(h('i', { style: 'font-size:12px; color:var(--text-muted);' }, 'في انتظار حد يقبل اللعب...'));
+                else btnRow.append(h('button', { onclick: () => acceptC4Game(data.gameId), style: 'background:var(--accent); color:var(--on-accent); border:none; padding:7px 14px; border-radius:8px; font-weight:bold; cursor:pointer;' }, 'قبول اللعب'));
+            } else if (g.status === 'active') {
+                btnRow.append(h('button', { onclick: () => openC4Board(data.gameId), style: 'background:var(--accent); color:var(--on-accent); border:none; padding:7px 14px; border-radius:8px; font-weight:bold; cursor:pointer;' }, amPlayer ? 'فتح اللعبة' : 'اتفرج على اللعبة'));
+            } else if (g.status === 'finished') {
+                const label = g.winner === 'draw' ? 'تعادل!' : (!amPlayer ? 'انتهت اللعبة' : (g.winner === myId ? 'فزت! 🏆' : 'خسرت 😅'));
+                btnRow.append(h('button', { onclick: () => openC4Board(data.gameId), style: 'background:var(--bg-input); border:1px solid var(--border-color); color:var(--text-main); padding:7px 14px; border-radius:8px; cursor:pointer;' }, `${label} - عرض اللوحة`));
+            }
+        });
+        return box;
+    }
+    let c4CurrentGameId = null, c4Unsub = null;
+    window.openC4Board = function (gameId) {
+        closeAllOverlays();
+        c4CurrentGameId = gameId;
+        $('c4GameView').style.display = 'flex';
+        if (c4Unsub) c4Unsub();
+        c4Unsub = onValue(ref(db, `c4_games/${gameId}`), (snap) => renderC4Board(gameId, snap.val()));
+    };
+    window.closeC4Board = function () {
+        $('c4GameView').style.display = 'none';
+        if (c4Unsub) { c4Unsub(); c4Unsub = null; }
+        c4CurrentGameId = null;
+    };
+    function c4Winner(board) {
+        const get = (r, c) => (r < 0 || r >= C4_ROWS || c < 0 || c >= C4_COLS) ? null : board[r * C4_COLS + c];
+        const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+        for (let r = 0; r < C4_ROWS; r++) for (let c = 0; c < C4_COLS; c++) {
+            const v = get(r, c); if (!v) continue;
+            for (const [dr, dc] of dirs) {
+                let ok = true;
+                for (let k = 1; k < 4; k++) { if (get(r + dr * k, c + dc * k) !== v) { ok = false; break; } }
+                if (ok) return v;
+            }
+        }
+        if (board.every((x) => x)) return 'draw';
+        return null;
+    }
+    function renderC4Board(gameId, g) {
+        if (!g) { $('c4StatusLine').textContent = 'اللعبة اتمسحت.'; $('c4BoardGrid').replaceChildren(); return; }
+        const mySymbol = g.players.r === myId ? 'r' : (g.players.y === myId ? 'y' : null);
+        const grid = $('c4BoardGrid');
+        grid.replaceChildren(...g.board.map((v, i) => {
+            const col = i % C4_COLS;
+            const cell = h('div', {
+                style: `background:${v === 'r' ? '#ef4444' : v === 'y' ? '#fbbf24' : '#334155'}; border-radius:50%; cursor:pointer;`
+            });
+            cell.onclick = () => c4Play(gameId, g, col, mySymbol);
+            return cell;
+        }));
+        const winner = c4Winner(g.board);
+        $('c4RestartBtn').style.display = winner ? 'block' : 'none';
+        if (winner && g.status !== 'finished') {
+            update(ref(db, `c4_games/${gameId}`), { status: 'finished', winner: winner === 'draw' ? 'draw' : g.players[winner] }).catch(() => {});
+        }
+        if (winner) {
+            $('c4StatusLine').textContent = winner === 'draw' ? 'تعادل! 🤝' : (g.players[winner] === myId ? 'مبروك، فزت! 🏆' : 'خسرت المرة دي 😅');
+        } else if (!mySymbol) {
+            $('c4StatusLine').textContent = 'بتتفرج على اللعبة دي.';
+        } else {
+            $('c4StatusLine').textContent = g.turn === myId ? 'دورك! 🎯' : 'دور الطرف التاني...';
+        }
+    }
+    async function c4Play(gameId, g, col, mySymbol) {
+        if (!mySymbol || g.status === 'finished' || g.turn !== myId) return;
+        const board = [...g.board];
+        let row = -1;
+        for (let r = C4_ROWS - 1; r >= 0; r--) { if (!board[r * C4_COLS + col]) { row = r; break; } }
+        if (row === -1) return;
+        board[row * C4_COLS + col] = mySymbol;
+        const nextTurn = mySymbol === 'r' ? g.players.y : g.players.r;
+        try { await update(ref(db, `c4_games/${gameId}`), { board, turn: nextTurn }); }
+        catch (e) { console.error(e); }
+    }
+    window.restartC4Game = async function () {
+        if (!c4CurrentGameId) return;
+        try {
+            const rSnap = await get(ref(db, `c4_games/${c4CurrentGameId}/players/r`));
+            await update(ref(db, `c4_games/${c4CurrentGameId}`), { board: Array(C4_COLS * C4_ROWS).fill(''), status: 'active', winner: null, turn: rSnap.val() });
+        } catch (e) { console.error(e); }
+    };
+
     // ================= مشغل صوت حقيقي (موجة صوتية فعلية) =================
     const voiceWaveCache = new Map();
     async function getVoiceWavePeaks(url, bars) {
@@ -5575,7 +5910,7 @@
         async function ensureReady() {
             if (audioEl) return;
             const url = await loadMediaBlobUrl(data.mediaId, 'audio');
-            if (!url) { notify('المرفق غير متاح (ربما تم حذفه).'); return; }
+            if (!url) { notify(tt('المرفق غير متاح (ربما تم حذفه).', 'Attachment unavailable (it may have been deleted).')); return; }
             audioEl = new Audio(url);
             audioEl.addEventListener('loadedmetadata', () => { if (isFinite(audioEl.duration)) timeLbl.textContent = fmtDur(audioEl.duration); });
             audioEl.addEventListener('timeupdate', () => { if (audioEl.duration) { setProgress(audioEl.currentTime / audioEl.duration); timeLbl.textContent = fmtDur(audioEl.currentTime); } });
@@ -5731,7 +6066,7 @@
                 const s = Math.floor((Date.now() - recStartTs) / 1000);
                 $('recordingTime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
             }, 1000);
-        } catch (e) { notify('مش قادر أوصل للميكروفون. اسمح بالإذن وجرّب تاني.'); }
+        } catch (e) { notify(tt('مش قادر أوصل للميكروفون. اسمح بالإذن وجرّب تاني.', 'Can\'t access the microphone. Allow the permission and try again.')); }
     };
     window.cancelRecording = function () { recCancelled = true; if (rec) rec.stop(); };
     window.stopRecordingAndSend = function () { recCancelled = false; if (rec) rec.stop(); };
@@ -5895,7 +6230,7 @@
 
             window.__giGrp = grp; window.__giMembers = members; window.__giAmAdmin = amAdmin;
             giShowTab('members');
-        } catch (e) { console.error(e); notify('تعذر تحميل بيانات الجروب.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر تحميل بيانات الجروب.', 'Couldn\'t load the group\'s data.')); }
     };
 
     window.closeGroupInfo = function () { $('groupInfoView').style.display = 'none'; };
@@ -5966,7 +6301,7 @@
     // ================= مغادرة الجروب =================
     window.leaveGroupAction = async function () {
         if (!activeGroupId) return;
-        if (!confirm('متأكد إنك عايز تغادر الجروب؟')) return;
+        if (!confirm(tt('متأكد إنك عايز تغادر الجروب؟', 'Are you sure you want to leave the group?'))) return;
         const groupId = activeGroupId;
         try {
             const memSnap = await get(ref(db, `group_members/${groupId}`));
@@ -5987,10 +6322,10 @@
             await update(ref(db), updates);
             await push(ref(db, `group_left_log/${groupId}`), { userId: myId, nickname: savedNickname, timestamp: Date.now(), reason: 'left' });
             await push(ref(db, `group_chats/${groupId}`), { type: 'system', text: `${savedNickname} غادر المجموعة`, timestamp: Date.now() });
-            notify('تم مغادرة الجروب.');
+            notify(tt('تم مغادرة الجروب.', 'Left the group.'));
             closeGroupInfo();
             backToDashboard();
-        } catch (e) { console.error(e); notify('تعذر مغادرة الجروب.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر مغادرة الجروب.', 'Couldn\'t leave the group.')); }
     };
 
     function giRenderMedia() {
@@ -6033,9 +6368,9 @@
             if (name) updates.name = name;
             const file = $('giEditImage').files?.[0];
             if (file) {
-                if (!file.type.startsWith('image/')) { notify('الملف لازم يكون صورة!'); return; }
+                if (!file.type.startsWith('image/')) { notify(tt('الملف لازم يكون صورة!', 'The file must be an image!')); return; }
                 try { updates.avatar = await resizeImage(file, 256, 0.85); }
-                catch (e) { console.error(e); notify('تعذر معالجة الصورة، هنستخدم الصورة الأصلية.'); try { updates.avatar = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); } catch (e2) { console.error(e2); } }
+                catch (e) { console.error(e); notify(tt('تعذر معالجة الصورة، هنستخدم الصورة الأصلية.', 'Couldn\'t process the image; using the original instead.')); try { updates.avatar = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); } catch (e2) { console.error(e2); } }
             }
             await update(ref(db, `groups/${activeGroupId}`), updates);
             if (updates.name) $('roomTitleName').textContent = updates.name;
@@ -6044,11 +6379,11 @@
                 setAvatarContent($('roomAvatarBox'), updates.avatar, '👥');
                 $('roomAvatarBox').style.display = 'flex';
             }
-            notify('تم حفظ تعديلات الجروب');
+            notify(tt('تم حفظ تعديلات الجروب', 'Group changes saved'));
             checkAdminPermissions(activeGroupId);
             loadGroupsList();
             openGroupInfo();
-        } catch (e) { console.error(e); notify('تعذر حفظ الإعدادات.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر حفظ الإعدادات.', 'Couldn\'t save the settings.')); }
     };
 
     window.reportGroupAction = async function () {
@@ -6059,8 +6394,8 @@
             await push(ref(db, 'group_reports'), {
                 groupId: activeGroupId, groupName: grpSnap.val().name, reporter: savedNickname, time: new Date().toLocaleTimeString()
             });
-            notify('تم إرسال البلاغ عن الجروب للإدارة بنجاح!');
-        } catch (e) { console.error(e); notify('تعذر إرسال البلاغ.'); }
+            notify(tt('تم إرسال البلاغ عن الجروب للإدارة بنجاح!', 'The group report was sent to the admins successfully!'));
+        } catch (e) { console.error(e); notify(tt('تعذر إرسال البلاغ.', 'Couldn\'t send the report.')); }
     };
 
     window.copyGroupInviteLink = function () {
@@ -6072,7 +6407,7 @@
     async function joinGroupByInvite(groupId) {
         try {
             const grpSnap = await get(ref(db, `groups/${groupId}`));
-            if (!grpSnap.exists()) { notify('رابط الدعوة غير صالح أو الجروب غير موجود.'); return; }
+            if (!grpSnap.exists()) { notify(tt('رابط الدعوة غير صالح أو الجروب غير موجود.', 'Invalid invite link, or the group doesn\'t exist.')); return; }
             const grp = grpSnap.val();
             const memSnap = await get(ref(db, `group_members/${groupId}/${myId}`));
             if (!memSnap.exists()) {
@@ -6081,11 +6416,11 @@
                     [`user_groups/${myId}/${groupId}`]: { timestamp: Date.now() }
                 });
                 push(ref(db, `group_chats/${groupId}`), { type: 'system', text: `${savedNickname} انضم عن طريق رابط الدعوة`, timestamp: Date.now() }).catch(() => {});
-                notify(`انضممت لجروب ${grp.name}!`);
+                notify(tt('انضممت لجروب ' + grp.name + '!', 'Joined the group ' + grp.name + '!'));
             }
             await loadGroupsList();
             openRoom(groupId, grp.name, 'group');
-        } catch (e) { console.error(e); notify('تعذر الانضمام للجروب.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر الانضمام للجروب.', 'Couldn\'t join the group.')); }
     }
 
     async function loadFriendsForGroupAdd() {
@@ -6109,7 +6444,7 @@
 
     window.addSelectedFriendToGroup = async function () {
         const friendId = $('giAddSelect')?.value;
-        if (!friendId) return notify('اختر صديقاً أولاً!');
+        if (!friendId) return notify(tt('اختر صديقاً أولاً!', 'Select a friend first!'));
         try {
             const uSnap = await get(ref(db, `users_directory/${friendId}`));
             const uName = uSnap.exists() ? uSnap.val().nickname : 'عضو';
@@ -6118,16 +6453,16 @@
                 [`user_groups/${friendId}/${activeGroupId}`]: { timestamp: Date.now() }
             });
             push(ref(db, `group_chats/${activeGroupId}`), { type: 'system', text: `${uName} انضم للمجموعة`, timestamp: Date.now() }).catch(() => {});
-            notify('تم إضافة العضو للجروب وظهوره لديه بنجاح!');
+            notify(tt('تم إضافة العضو للجروب وظهوره لديه بنجاح!', 'The member was added to the group successfully!'));
             $('giAddInline').style.display = 'none';
             const memSnap = await get(ref(db, `group_members/${activeGroupId}`));
             window.__giMembers = memSnap.exists() ? memSnap.val() : {};
             giRenderMembers();
-        } catch (e) { console.error(e); notify('تعذر إضافة العضو.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر إضافة العضو.', 'Couldn\'t add the member.')); }
     };
 
     window.kickGroupMember = async function (groupId, memberId) {
-        if (!confirm('متأكد إنك عايز تطرد العضو ده؟')) return;
+        if (!confirm(tt('متأكد إنك عايز تطرد العضو ده؟', 'Are you sure you want to remove this member?'))) return;
         try {
             const kickedName = nickOf(memberId, window.__giMembers?.[memberId]?.nickname || 'عضو');
             await update(ref(db), {
@@ -6136,36 +6471,36 @@
             });
             push(ref(db, `group_left_log/${groupId}`), { userId: memberId, nickname: kickedName, timestamp: Date.now(), reason: 'kicked' }).catch(() => {});
             push(ref(db, `group_chats/${groupId}`), { type: 'system', text: `تم طرد ${kickedName} من المجموعة`, timestamp: Date.now() }).catch(() => {});
-            notify('تم طرد العضو.');
+            notify(tt('تم طرد العضو.', 'Member removed.'));
             const memSnap = await get(ref(db, `group_members/${groupId}`));
             window.__giMembers = memSnap.exists() ? memSnap.val() : {};
             giRenderMembers();
-        } catch (e) { console.error(e); notify('تعذر طرد العضو.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر طرد العضو.', 'Couldn\'t remove the member.')); }
     };
 
     window.makeSupervisor = async function (groupId, memberId) {
         try {
             await set(ref(db, `group_members/${groupId}/${memberId}/role`), 'supervisor');
-            notify('تم تعيينه مشرفاً بنجاح!');
+            notify(tt('تم تعيينه مشرفاً بنجاح!', 'Set as admin successfully!'));
             if (window.__giMembers?.[memberId]) window.__giMembers[memberId].role = 'supervisor';
             giRenderMembers();
-        } catch (e) { console.error(e); notify('تعذر تنفيذ العملية.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر تنفيذ العملية.', 'Couldn\'t complete the action.')); }
     };
 
     window.removeSupervisor = async function (groupId, memberId) {
         try {
             await set(ref(db, `group_members/${groupId}/${memberId}/role`), 'member');
-            notify('تم إزالة صلاحية الإشراف.');
+            notify(tt('تم إزالة صلاحية الإشراف.', 'Admin role removed.'));
             if (window.__giMembers?.[memberId]) window.__giMembers[memberId].role = 'member';
             giRenderMembers();
-        } catch (e) { console.error(e); notify('تعذر تنفيذ العملية.'); }
+        } catch (e) { console.error(e); notify(tt('تعذر تنفيذ العملية.', 'Couldn\'t complete the action.')); }
     };
 
     // إغلاق أي نافذة/بانل مفتوح تلقائيًا عند التنقل بين التبويبات أو الخروج من الشات
     function closeAllOverlays() {
         try {
             document.querySelectorAll('.modal-overlay').forEach((m) => { m.style.display = 'none'; });
-            ['groupInfoView', 'pickerView', 'createGroupView', 'editorView', 'settingsView', 'settingsAccountView', 'settingsAppearanceView', 'settingsAdminView', 'settingsAboutView', 'statsView', 'roomStatsView', 'storyTextView', 'storyOptionsView', 'storyViewerView', 'starredView', 'archivedView', 'cannedRepliesView', 'xoGameView'].forEach((id) => { const el = $(id); if (el) el.style.display = 'none'; });
+            ['groupInfoView', 'pickerView', 'createGroupView', 'editorView', 'settingsView', 'settingsAccountView', 'settingsAppearanceView', 'settingsAdminView', 'settingsAboutView', 'statsView', 'roomStatsView', 'storyTextView', 'storyOptionsView', 'storyViewerView', 'starredView', 'archivedView', 'cannedRepliesView', 'xoGameView', 'c4GameView'].forEach((id) => { const el = $(id); if (el) el.style.display = 'none'; });
             $('attachPanel')?.classList.remove('open');
             if ($('cameraModal')?.classList.contains('open')) closeCamera();
             toggleEmoji(false);
@@ -6294,14 +6629,14 @@
 
     function editNickname() {
         openEdit({ title: 'تغيير الاسم', value: savedNickname, max: 30, placeholder: 'اللقب الجديد', onSave: async (v) => {
-            if (!v) { notify('اكتب اللقب الجديد!'); return false; }
+            if (!v) { notify(tt('اكتب اللقب الجديد!', 'Type the new nickname!')); return false; }
             savedNickname = v;
             localStorage.setItem('nexus_nickname', v);
             await set(ref(db, `users_directory/${myId}/nickname`), v);
             $('userBadge').textContent = v;
             if (!myAvatar) setAvatarContent($('myHeaderAvatar'), '', firstChar(v));
             renderMyProfile();
-            notify('تم تحديث اللقب');
+            notify(tt('تم تحديث اللقب', 'Nickname updated'));
         } });
     }
     function editAbout() {
@@ -6315,7 +6650,7 @@
     function editLink() {
         openEdit({ title: 'الرابط', value: myUser.link || '', max: 200, placeholder: 'https://...', hint: 'مثلاً رابط إنستجرام. سيبه فاضي لو عايز تمسحه.', onSave: async (v) => {
             if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
-            if (v && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v)) { notify('الرابط غير صالح!'); return false; }
+            if (v && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v)) { notify(tt('الرابط غير صالح!', 'Invalid link!')); return false; }
             await set(ref(db, `users_directory/${myId}/link`), v || null);
             myUser.link = v;
             renderMyProfile();
@@ -6327,11 +6662,11 @@
     }
     function editPassword() {
         openEdit({ title: 'تغيير كلمة السر', type: 'password', value: '', max: 60, placeholder: 'كلمة السر الجديدة', hint: '4 أحرف على الأقل.', onSave: async (v) => {
-            if (v.length < 4) { notify('كلمة السر لازم تكون 4 أحرف على الأقل!'); return false; }
+            if (v.length < 4) { notify(tt('كلمة السر لازم تكون 4 أحرف على الأقل!', 'Password must be at least 4 characters!')); return false; }
             try {
                 await update(ref(db, `users_directory/${myId}`), { passHash: await hashPassword(v, myId), password: null });
             } catch (e) { notify(e.message === 'no-subtle' ? NO_CRYPTO_MSG : 'تعذر تحديث كلمة السر.', 'warn'); return false; }
-            notify('تم تحديث كلمة السر');
+            notify(tt('تم تحديث كلمة السر', 'Password updated'));
         } });
     }
 
@@ -6347,7 +6682,7 @@
             setAvatarContent($('myHeaderAvatar'), myAvatar, firstChar(savedNickname));
             myUser.avatar = myAvatar;
             renderMyProfile();
-            notify('تم تحديث صورة البروفايل');
+            notify(tt('تم تحديث صورة البروفايل', 'Profile picture updated'));
             loadAcceptedChats();
         } catch (e) {
             console.error(e);
@@ -6360,7 +6695,7 @@
         const file = inp.files?.[0];
         inp.value = '';
         if (!file) return;
-        if (!file.type.startsWith('image/')) return notify('الملف لازم يكون صورة!');
+        if (!file.type.startsWith('image/')) return notify(tt('الملف لازم يكون صورة!', 'The file must be an image!'));
         if (typeof edOpen === 'function') {
             try {
                 edOpen(file, { square: true, onResult: (dataUrl) => applyProfileImage(dataUrl || file) });
@@ -6401,7 +6736,7 @@
             onSave: async (v) => { const ok = await setNickname(uid, v); if (ok) renderOtherProfile(u, isFriend); return ok; }
         }), !nickMap[uid]));
         const canSeeAbout = isFriend || u.aboutPrivacy !== 'friends';
-        rows.push(pfRow('ⓘ', 'النبذة', canSeeAbout ? (u.about || 'لا توجد نبذة') : 'خاص', null, !canSeeAbout || !u.about));
+        rows.push(pfRow('ⓘ', t('profile.about'), canSeeAbout ? (u.about || t('empty.no_about')) : t('profile.private'), null, !canSeeAbout || !u.about));
         rows.push(pfRow('@', 'Username', u.handle || uid, () => copyToClipboard(u.handle || uid, 'الـ Username')));
         if (u.link) rows.push(pfRow('🔗', 'الروابط', u.link.replace(/^https?:\/\//, ''), () => { if (/^https?:\/\//i.test(u.link)) window.open(u.link, '_blank', 'noopener'); }));
         if (isFriend) rows.push(pfRow('🔕', 'كتم الاستوريات', storyMutedUids.has(uid) ? 'مُفعّل' : 'غير مُفعّل', () => toggleMuteStories(uid).then(() => renderOtherProfile(u, isFriend))));
