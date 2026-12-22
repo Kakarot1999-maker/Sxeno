@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-    <title>Z-Chat - التطبيق العام </title>
+    <title>Z-Chat - التطبيق العام</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0e1013">
     <link rel="apple-touch-icon" href="icon-192.png">
@@ -352,7 +352,7 @@
         .search-bar { background: var(--bg-main); padding: 10px 14px 6px; }
         .search-bar input { background: var(--bg-sec); border: 1px solid var(--border-color); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
         .search-bar input:focus { border-color: var(--accent); }
-        .chats-list::before { content: "المحادثات"; display: block; padding: 10px 18px 4px; color: var(--accent); font-weight: 800; font-size: 14px; }
+        .chats-list::before { content: "المحادثات"; display: block; padding: 10px 18px 4px; color: var(--accent);font-weight: 800; font-size: 14px; }
 
         /* صفوف الشاتات */
         .chats-list { background: var(--bg-main); }
@@ -612,8 +612,7 @@
         .ed-tools { flex-shrink: 0; display: flex; justify-content: space-around; padding: 6px 4px 8px; border-top: 1px solid rgba(255,255,255,.1); }
         .ed-tool { background: none; border: none; color: #cfcfe6; font-size: 11px; text-align: center; cursor: pointer; padding: 4px 8px; border-radius: 12px; min-width: 54px; }
         .ed-tool span { display: block; font-size: 22px; margin-bottom: 2px; }
-        .ed-tool.on { color: var(--accent); background: rgba(var(--accent-rgb),.14); }
-        #edSkip { margin: 0 14px 12px; padding: 11px; border-radius: 14px; background: rgba(255,255,255,.08); border: none; color: #fff; font-weight: bold; cursor: pointer; display: none; }
+        .ed-tool.on { color: var(--accent); background: rgba(var(--accent-rgb),.14); }#edSkip { margin: 0 14px 12px; padding: 11px; border-radius: 14px; background: rgba(255,255,255,.08); border: none; color: #fff; font-weight: bold; cursor: pointer; display: none; }
 
         /* الملصقات */
         #emojiGrid.sgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px; }
@@ -661,7 +660,7 @@
     <!-- شاشة التسجيل -->
     <div id="authScreen">
         <h2 id="authTitle">Z-Chat</h2>
-        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;" data-i18n="auth.subtitle">التطبيق العام </p>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;" data-i18n="auth.subtitle">التواصل الفوري</p>
 
         <div id="registerFields">
             <input type="text" id="nicknameInput" placeholder="اكتب لقبك" maxlength="30" data-i18n-ph="auth.nickname_ph">
@@ -834,7 +833,7 @@
     <div id="pollCreateModal" class="modal-overlay">
         <div class="modal-content" style="max-width:340px; max-height:80vh; overflow-y:auto;">
             <h3 style="color:var(--accent); margin-top:0; font-size:16px;">📊 <span data-i18n="modal.poll_title">استطلاع رأي جديد</span></h3>
-            <input type="text" id="pollQuestionInput" placeholder="اكتب السؤال..." maxlength="200" data-i18n-ph="modal.poll_question_ph">
+            <input type="text" id="pollQuestionInput" placeholder="اكتب السؤال..."maxlength="200" data-i18n-ph="modal.poll_question_ph">
             <div id="pollOptionsBox" style="display:flex; flex-direction:column; gap:6px; margin-top:8px;"></div>
             <button onclick="addPollOptionField()" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); padding:8px; color:var(--text-main); border-radius:8px; margin-top:8px; cursor:pointer;">➕ <span data-i18n="modal.poll_add_option">إضافة خيار</span></button>
             <button onclick="publishPoll()" style="width:100%; background:var(--accent); border:none; padding:10px; color:var(--on-accent); border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;" data-i18n="modal.poll_publish">نشر الاستطلاع</button>
@@ -863,7 +862,7 @@
     <div id="languagePickerModal" class="modal-overlay" onclick="if(event.target===this) closeModal('languagePickerModal')">
         <div class="modal-content" style="max-width:300px; text-align:center;">
             <h3 style="color:var(--accent); margin-top:0; font-size:15px;" data-i18n="settings.language">اللغة</h3>
-            <button class="theme-btn lang-opt" data-lang="ar" onclick="setLanguage('ar')" style="width:100%; margin-bottom:8px; padding:12px;">العربية</button>
+            <button class="theme-btn lang-opt" data-lang="ar" onclick="setLanguage('ar')" style="width:100%; margin-bottom:8px; padding:12px;">العربية (فصحى)</button>
             <button class="theme-btn lang-opt" data-lang="en" onclick="setLanguage('en')" style="width:100%; margin-bottom:8px; padding:12px;">English</button>
             <button onclick="closeModal('languagePickerModal')" style="width:100%; background:#3d4a52; border:none; padding:10px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;"><span data-i18n="common.cancel">إلغاء</span></button>
         </div>
@@ -929,7 +928,7 @@
             </div>
             <div class="settings-list-row" onclick="openLanguagePicker()">
                 <span class="msgopt-icon" style="background:#14b8a6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-                <div class="settings-list-txt"><b data-i18n="settings.language">اللغة</b><small id="currentLangLabel">العربية</small></div>
+                <div class="settings-list-txt"><b data-i18n="settings.language">اللغة</b><small id="currentLangLabel">العربية (فصحى)</small></div>
                 <span class="settings-chevron">‹</span>
             </div>
             <div class="settings-list-row" style="margin-top:14px;" onclick="logoutUser()">
@@ -1392,7 +1391,7 @@
 
         <div id="notifBanner">🔔 اضغط هنا لتفعيل إشعارات الرسائل</div>
 
-        <div id="pullToRefreshIndicator"> جاري تحديث الواجهة...</div>
+        <div id="pullToRefreshIndicator">🔄 جاري تحديث الواجهة...</div>
 
         <div id="archiveEntryRow" class="chat-item" style="display:none;" onclick="openArchivedView()">
             <div class="avatar" style="background:#475569;">📦</div>
@@ -1683,7 +1682,7 @@
             el.setAttribute('title', window.t(el.getAttribute('data-i18n-title')));
         });
         var lbl = document.getElementById('currentLangLabel');
-        if (lbl) lbl.textContent = lang === 'en' ? 'English' : 'العربية';
+        if (lbl) lbl.textContent = lang === 'en' ? 'English' : 'العربية (فصحى)';
         document.querySelectorAll('.lang-opt').forEach(function (b) {
             b.classList.toggle('on', b.dataset.lang === lang);
         });
@@ -1706,6 +1705,59 @@
         window.applyI18n();
     });
     if (document.readyState !== 'loading') { window.applyLangDir(); window.applyI18n(); }
+})();
+
+// ================= منع إيماءة الرجوع من قفل التطبيق كله =================
+(function () {
+    var SEL = '.full-view, .modal-overlay, #chatRoomView, #otherProfileView, #editorView, #cameraModal';
+    var SPECIAL_BACK = { chatRoomView: '#btnBackToDashboard' };
+    function isVisible(el) {
+        try { return window.getComputedStyle(el).display !== 'none'; } catch (e) { return false; }
+    }
+    function getOpenOverlays() {
+        return Array.prototype.filter.call(document.querySelectorAll(SEL), isVisible);
+    }
+    var tracked = new WeakSet();
+    function syncOverlayState() {
+        getOpenOverlays().forEach(function (el) {
+            if (!tracked.has(el)) {
+                tracked.add(el);
+                try { history.pushState({ zchatOverlay: true }, ''); } catch (e) {}
+            }
+        });
+    }
+    function findCloser(el) {
+        if (el.id && SPECIAL_BACK[el.id]) {
+            var sb = el.querySelector(SPECIAL_BACK[el.id]);
+            if (sb) return sb;
+        }
+        var bb = el.querySelector('.back-btn, .cam-close');
+        if (bb) return bb;
+        var ob = el.querySelector('[onclick*="close" i], [onclick*="back" i], [onclick*="cancel" i]');
+        if (ob) return ob;
+        return null;
+    }
+    function closeOverlayEl(el) {
+        var btn = findCloser(el);
+        if (btn) { btn.click(); return; }
+        if (el.classList.contains('modal-overlay') && el.id && typeof window.closeModal === 'function') {
+            window.closeModal(el.id); return;
+        }
+        el.style.display = 'none';
+    }
+    window.addEventListener('popstate', function () {
+        var open = getOpenOverlays();
+        if (!open.length) return;
+        closeOverlayEl(open[open.length - 1]);
+    });
+    function startObserving() {
+        document.querySelectorAll(SEL).forEach(function (el) {
+            new MutationObserver(syncOverlayState).observe(el, { attributes: true, attributeFilter: ['style', 'class'] });
+        });
+        syncOverlayState();
+    }
+    if (document.readyState !== 'loading') startObserving();
+    else document.addEventListener('DOMContentLoaded', startObserving);
 })();
 </script>
 <script type="module">
@@ -2183,7 +2235,7 @@
         $('authScreen').style.display = 'none';
         $('mainDashboard').style.display = 'flex';
         $('userBadge').textContent = savedNickname;
-        $('myUserIdBadge').textContent = `‎@${myHandle || myId} (Copy)`;
+        $('myUserIdBadge').textContent = `‎@${myHandle || myId} (📋 نسخ)`;
         setAvatarContent($('myHeaderAvatar'), myAvatar, firstChar(savedNickname));
         loadChatCache();
         renderMyProfile();
@@ -2252,13 +2304,13 @@
         const indicatorHeight = parseInt(indicatorEl.style.height || '0');
         if (indicatorHeight > 30) {
             indicatorEl.style.height = '40px';
-            indicatorEl.innerText = 'جاري التحديث...';
+            indicatorEl.innerText = '🔄 جاري التحديث...';
             try {
                 await Promise.all([loadRealtimeNotifications(), loadAcceptedChats(), loadGroupsList()]);
             } catch (e) { console.error(e); }
             setTimeout(() => {
                 indicatorEl.style.height = '0px';
-                indicatorEl.innerText = 'جاري تحديث الواجهة...';
+                indicatorEl.innerText = '🔄 جاري تحديث الواجهة...';
             }, 500);
         } else {
             indicatorEl.style.height = '0px';
@@ -2371,7 +2423,7 @@
         await push(ref(db, `reports_and_suggestions/${OWNER_ID}`), {
             sender: savedNickname, senderId: myId, text, time: new Date().toLocaleTimeString(), timestamp: Date.now()
         });
-        notify(tt('تم إرسال بلاغك أو اقتراحك بنجاح!', 'Your report or suggestion was sent to the admins successfully!'));
+        notify(tt('تم إرسال بلاغك أو اقتراحك للإدارة بنجاح!', 'Your report or suggestion was sent to the admins successfully!'));
         $('reportText').value = '';
         closeSettingsView();
     };
@@ -3338,8 +3390,7 @@
                     if (token !== roomToken) return;
                     if (uSnap.exists() && validImg(uSnap.val().avatar)) {
                         activeRoomAvatarUrl = uSnap.val().avatar;
-                        setAvatarContent(roomAvatarBox, activeRoomAvatarUrl, '');
-                        roomAvatarBox.style.display = 'flex';
+                        setAvatarContent(roomAvatarBox, activeRoomAvatarUrl, '');roomAvatarBox.style.display = 'flex';
                     }
                     if (myReadReceipts) update(ref(db, `private_reads/${roomId}`), { [myId]: Date.now() }).catch(() => {});
                     unsubPartnerRead = onValue(ref(db, `private_reads/${roomId}/${activePartnerUserId}`), (snap) => {
@@ -5357,7 +5408,7 @@
         renderArchivedList();
     };
     window.closeArchivedView = function () { $('archivedView').style.display = 'none'; };
-    function renderArchivedList() {
+    function renderArchivedList(){
         const box = $('archivedListContainer');
         const list = [...privCache, ...grpCache].filter((c) => !c.saved && isArchived(c.id));
         if (!list.length) { box.replaceChildren(h('div', { class: 'no-results' }, t('empty.no_archived'))); return; }
