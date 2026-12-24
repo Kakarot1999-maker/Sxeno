@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-    <title>Z-Chat - التطبيق العام</title>
+    <title>Sxeno - التطبيق العام</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0e1013">
     <link rel="apple-touch-icon" href="icon-192.png">
@@ -660,7 +660,7 @@
 <div class="app-container">
     <!-- شاشة التسجيل -->
     <div id="authScreen">
-        <h2 id="authTitle">Z-Chat</h2>
+        <h2 id="authTitle">Sxeno</h2>
         <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;" data-i18n="auth.subtitle">التواصل الفوري</p>
 
         <div id="registerFields">
@@ -1166,7 +1166,7 @@
                 <textarea id="reportText" placeholder="اكتب بلاغك أو اقتراحك هنا..." rows="3" style="resize:none;"></textarea>
                 <button onclick="submitReportOrSuggestion()" style="width:100%; background:var(--accent); border:none; padding:8px; color:white; border-radius:6px; font-weight:bold; cursor:pointer;"><span data-i18n="common.send">إرسال</span></button>
             </div>
-            <div class="setting-group" style="border:none; text-align:center; color:var(--text-muted); font-size:12px;">Z-Chat V1.19</div>
+            <div class="setting-group" style="border:none; text-align:center; color:var(--text-muted); font-size:12px;">Sxeno V1.19</div>
         </div>
     </div>
 
@@ -2967,7 +2967,7 @@
         });
         $('groupsListContainer').replaceChildren();
         $('acceptedChatsList').replaceChildren(...(items.length || !q ? items : [h('div', { class: 'no-results' }, 'مفيش شاتات بالاسم ده')]));
-        document.title = (total ? `(${total}) ` : '') + 'Z-Chat - التطبيق العام';
+        document.title = (total ? `(${total}) ` : '') + 'Sxeno - التطبيق العام';
         saveChatCache();
     }
 
