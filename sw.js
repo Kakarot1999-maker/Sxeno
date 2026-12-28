@@ -1,8 +1,10 @@
-const V = 'zchat-v35';
+const V = 'zchat-v47';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k))))
     .then(() => self.clients.claim())
+    .then(() => self.clients.matchAll({ type: 'window' }))
+    .then((cs) => cs.forEach((c) => c.postMessage({ type: 'sw-version', v: V })))
 ));
 // network-first: دايمًا يجيب آخر نسخة من السيرفر (من غير كاش المتصفح)، والكاش احتياطي لو مفيش نت
 self.addEventListener('fetch', (e) => {
